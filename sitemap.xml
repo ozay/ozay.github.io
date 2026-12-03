@@ -41,6 +41,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ozay.github.io/ted.html</loc>
+    <lastmod>2026-12-03</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://ozay.github.io/chess.html</loc>
     <lastmod>2026-10-30</lastmod>
     <priority>0.5</priority>
