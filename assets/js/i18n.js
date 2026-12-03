@@ -8,6 +8,7 @@ window.I18N = {
     navHome: "Home", navAbout: "About", navResearch: "Research", navTeaching: "Teaching",
     navWriting: "Writing", navContact: "Contact", navTalks: "Talks", navFunding: "Funding",
     navChess: "Chess", navConferences: "Conferences",
+    navAcademic: "Academic", navPersonal: "Personal",
     menu: "Menu", themeToggle: "Toggle colour theme", skipLink: "Skip to content",
     roleLine: "Assistant Professor, Industrial Engineering",
 
@@ -158,6 +159,7 @@ window.I18N = {
     navHome: "Ana Sayfa", navAbout: "Hakkımda", navResearch: "Araştırma", navTeaching: "Dersler",
     navWriting: "Yazılar", navContact: "İletişim", navTalks: "Konuşmalar", navFunding: "Fonlar",
     navChess: "Satranç", navConferences: "Kongreler",
+    navAcademic: "Akademik", navPersonal: "Kişisel",
     menu: "Menü", themeToggle: "Renk temasını değiştir", skipLink: "İçeriğe geç",
     roleLine: "Dr. Öğretim Üyesi, Endüstri Mühendisliği",
 

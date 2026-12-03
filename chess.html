@@ -39,14 +39,23 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="index.html" data-i18n="navHome">Home</a></li>
       <li><a href="about.html" data-i18n="navAbout">About</a></li>
-      <li><a href="research.html" data-i18n="navResearch">Research</a></li>
-      <li><a href="teaching.html" data-i18n="navTeaching">Teaching</a></li>
-      <li><a href="talks.html" data-i18n="navTalks">Talks</a></li>
-      <li><a href="conferences.html" data-i18n="navConferences">Conferences</a></li>
-      <li><a href="writing.html" data-i18n="navWriting">Writing</a></li>
-      <li><a href="chess.html" data-i18n="navChess">Chess</a></li>
+      <li class="nav-group">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-academic"><span data-i18n="navAcademic">Academic</span></button>
+        <ul class="nav-sub" id="nav-academic">
+          <li><a href="research.html" data-i18n="navResearch">Research</a></li>
+          <li><a href="teaching.html" data-i18n="navTeaching">Teaching</a></li>
+          <li><a href="talks.html" data-i18n="navTalks">Talks</a></li>
+          <li><a href="conferences.html" data-i18n="navConferences">Conferences</a></li>
+        </ul>
+      </li>
+      <li class="nav-group">
+        <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-personal"><span data-i18n="navPersonal">Personal</span></button>
+        <ul class="nav-sub" id="nav-personal">
+          <li><a href="writing.html" data-i18n="navWriting">Writing</a></li>
+          <li><a href="chess.html" data-i18n="navChess">Chess</a></li>
+        </ul>
+      </li>
       <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
     </ul>
 

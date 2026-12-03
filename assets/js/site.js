@@ -104,11 +104,37 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // mark the current page in the nav
+    // mark the current page in the nav, and the group that holds it
     const here = location.pathname.split("/").pop() || "index.html";
     document.querySelectorAll(".nav-links a").forEach(a => {
       const target = a.getAttribute("href").split("?")[0];
-      if (target === here || (here === "" && target === "index.html")) a.setAttribute("aria-current", "page");
+      if (target === here || (here === "" && target === "index.html")) {
+        a.setAttribute("aria-current", "page");
+        const btn = a.closest(".nav-group")?.querySelector(".nav-group-btn");
+        if (btn) btn.classList.add("is-current");
+      }
+    });
+
+    // grouped links: hover opens them in CSS; click and keyboard go through here
+    const groupBtns = document.querySelectorAll(".nav-group-btn");
+    const closeGroups = except => groupBtns.forEach(b => {
+      if (b !== except) b.setAttribute("aria-expanded", "false");
+    });
+    groupBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const open = btn.getAttribute("aria-expanded") !== "true";
+        closeGroups(btn);
+        btn.setAttribute("aria-expanded", String(open));
+      });
+      btn.closest(".nav-group").addEventListener("focusout", e => {
+        if (!e.currentTarget.contains(e.relatedTarget)) btn.setAttribute("aria-expanded", "false");
+      });
+    });
+    document.addEventListener("click", e => { if (!e.target.closest(".nav-group")) closeGroups(); });
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const open = document.querySelector('.nav-group-btn[aria-expanded="true"]');
+      if (open) { closeGroups(); open.focus(); }
     });
   }
 

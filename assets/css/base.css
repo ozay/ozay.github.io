@@ -203,10 +203,45 @@ section { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
 }
 .nav-links a:hover { color: var(--ink); background: var(--bg-3); }
 .nav-links a[aria-current="page"] { color: var(--ink); font-weight: 550; }
-.nav-links a[aria-current="page"]::after {
+.nav-links > li > a[aria-current="page"]::after,
+.nav-group-btn.is-current > span::after {
   content: ""; display: block; height: 2px; border-radius: 2px;
   background: var(--accent); margin-top: 3px;
 }
+
+/* Grouped links: a button that opens a small panel on hover, focus or click.
+   The chevron is drawn in CSS because i18n replaces the label's text. */
+.nav-group { position: relative; }
+.nav-group-btn {
+  display: flex; align-items: flex-start; gap: .3rem;
+  padding: .45rem .7rem; border: 0; border-radius: var(--r-sm);
+  background: transparent; cursor: pointer;
+  font: inherit; font-size: .9rem; color: var(--ink-2);
+  transition: color .2s, background .2s;
+}
+.nav-group-btn::after {
+  content: ""; width: .38em; height: .38em; margin-top: .42em;
+  border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg); transition: transform .2s var(--ease);
+}
+.nav-group-btn:hover, .nav-group-btn[aria-expanded="true"] { color: var(--ink); background: var(--bg-3); }
+.nav-group-btn.is-current { color: var(--ink); font-weight: 550; }
+.nav-group-btn[aria-expanded="true"]::after { transform: translateY(.15em) rotate(225deg); }
+
+.nav-sub {
+  position: absolute; top: 100%; left: 0; min-width: 11rem;
+  list-style: none; margin: 0; padding: .35rem;
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--r-sm);
+  box-shadow: var(--shadow-lg);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .18s var(--ease), transform .18s var(--ease), visibility .18s;
+}
+/* an invisible strip over the gap, so the pointer can travel to the panel */
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: .5rem; }
+.nav-group:hover > .nav-sub,
+.nav-group-btn[aria-expanded="true"] + .nav-sub { opacity: 1; visibility: visible; transform: none; }
+.nav-sub a { white-space: nowrap; }
+.nav-sub a[aria-current="page"] { color: var(--accent); }
 
 .nav-tools { display: flex; align-items: center; gap: .4rem; }
 
@@ -232,12 +267,12 @@ section { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
 
 .nav-toggle { display: none; }
 
-/* Seven links plus the language and theme switches stop fitting below this
-   width, and the Turkish labels need the room first. */
-@media (max-width: 1180px) {
+/* Four top-level entries (two of them groups) plus the language and theme
+   switches stop fitting below these widths; the Turkish labels are the wider. */
+@media (max-width: 960px) {
   .brand-name small { display: none; }
 }
-@media (max-width: 1100px) {
+@media (max-width: 860px) {
   .nav-toggle { display: grid; }
   .nav-links {
     position: fixed; inset: var(--nav-h) 0 auto 0;
@@ -250,7 +285,22 @@ section { padding-block: clamp(3.5rem, 2rem + 6vw, 7rem); }
   }
   .nav-links.is-open { transform: none; opacity: 1; pointer-events: auto; }
   .nav-links a { padding: .75rem .4rem; font-size: 1rem; border-bottom: 1px solid var(--line); }
-  .nav-links a[aria-current="page"]::after { display: none; }
+  .nav-links a[aria-current="page"]::after,
+  .nav-group-btn.is-current > span::after { display: none; }
+  /* inside the menu panel the groups are just labelled sections */
+  .nav-group-btn {
+    pointer-events: none; padding: 1rem .4rem .3rem;
+    font-size: .72rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    color: var(--ink-3); background: transparent;
+  }
+  .nav-group-btn::after { display: none; }
+  .nav-sub {
+    position: static; min-width: 0; padding: 0; border: 0; border-radius: 0;
+    background: transparent; box-shadow: none;
+    opacity: 1; visibility: visible; transform: none; transition: none;
+  }
+  .nav-sub::before { display: none; }
+  .nav-sub a { padding-left: .9rem; }
   .brand-name small { display: none; }
 }
 
