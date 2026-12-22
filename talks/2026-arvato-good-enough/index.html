@@ -116,7 +116,7 @@ p { font-size: 32px; line-height: 1.4; margin: 0; }
 .deck-track::before, .deck-track-fill { height: 2px; margin-top: -1px; border-radius: 0; }
 .deck-marker { transform: translate(-50%, -100%); }   /* the truck drives on the line */
 .deck-marker svg { width: 46px; height: 25px; display: block; }
-.arrow { flex: none; align-self: center; }
+.arrow { flex: none; align-self: center; height: 16px; }
 .slide a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 8px; }
 .slide img { object-fit: cover; }
 .slide .pill { display: inline-block; }
@@ -420,16 +420,39 @@ p { font-size: 32px; line-height: 1.4; margin: 0; }
 <div class="spacer"></div>
 <p class="lead body rise" style="--i:3">Fırsatı büyüten şey, riski de büyütüyor.</p>
 </section>
-<section class="slide" data-title="Samsung örneği, 2023" id="samsung" lang="tr">
-<h2>Samsung örneği, 2023</h2>
-<div class="cards c2">
-<div class="card rise" style="border-top-color:#1D1D1B">
-<p class="small hl" style="font-weight:600">Nisan 2023</p>
-<p class="body">Mühendisler kaynak kodunu ve toplantı notlarını ChatGPT’ye yapıştırdı</p>
-<p class="small hl" style="font-weight:600;margin-top:16px">Mayıs 2023</p>
-<p class="body">Şirket, çalışanların üretken yapay zekâ kullanımını kısıtladı</p>
+<section class="slide" data-title="Samsung, 2023: yirmi günde üç sızıntı" id="samsung-olaylar" lang="tr">
+<h2 style="margin-bottom:24px">Samsung, 2023: yirmi günde üç sızıntı</h2>
+<p class="body" style="width:1500px;margin-bottom:48px">Şirketin yarı iletken bölümü mühendislerin ChatGPT kullanmasına izin verdikten kısa süre sonra yaşandı.</p>
+<div class="cards c3">
+<div class="card rise">
+<p class="num" style="font-size:72px">1</p>
+<h3>Kaynak kodu</h3>
+<p class="body">Gizli bir programın hatalı kaynak kodu, hatayı buldurmak için yapıştırıldı</p>
 </div>
 <div class="card rise" style="--i:1">
+<p class="num" style="font-size:72px">2</p>
+<h3>Test dizileri</h3>
+<p class="body">Kusurlu çipleri ayıklayan gizli test dizileri, iyileştirmek için yapıştırıldı</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="num" style="font-size:72px">3</p>
+<h3>Toplantı kaydı</h3>
+<p class="body">Bir toplantının kaydı metne çevrilip sunum hazırlatmak için yapıştırıldı</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:3;width:1500px">Üçü de işini daha iyi yapmak isteyen çalışanlardı. <span style="color:#B8430F">Kötü niyet yoktu; veri yine de şirketten çıktı.</span></p>
+<div class="footer"><p>Kaynak: The Economist Korea; Tom’s Hardware (3 Nisan 2023), Engadget (7 Nisan 2023)</p></div>
+</section>
+<section class="slide" data-title="Samsung’un tepkisi: önce sınır, sonra yasak" id="samsung" lang="tr">
+<h2>Samsung’un tepkisi: önce sınır, sonra yasak</h2>
+<div style="display:grid;grid-template-columns:1.45fr 1fr;gap:72px;align-items:start">
+<div style="display:flex;flex-direction:column">
+<div class="rise" style="--i:0;display:flex;gap:40px;align-items:baseline;border-top:2px solid #CFCBC2;padding:24px 0"><p class="small hl" style="width:170px;flex-shrink:0;font-weight:600">Nisan 2023</p><p><b>Sınır:</b> Bir soruda gönderilebilecek metin 1.024 baytla sınırlandı</p></div>
+<div class="rise" style="--i:1;display:flex;gap:40px;align-items:baseline;border-top:2px solid #CFCBC2;padding:24px 0"><p class="small hl" style="width:170px;flex-shrink:0;font-weight:600">Nisan 2023</p><p><b>Anket:</b> Çalışanların yaklaşık %65’i bu araçları ciddi bir güvenlik riski olarak gördü</p></div>
+<div class="rise" style="--i:2;display:flex;gap:40px;align-items:baseline;border-top:2px solid #CFCBC2;border-bottom:2px solid #CFCBC2;padding:24px 0"><p class="small hl" style="width:170px;flex-shrink:0;font-weight:600">Mayıs 2023</p><p><b>Yasak:</b> Üretken YZ geçici olarak kısıtlandı; şirket verisi yükleyene işten çıkarmaya varan yaptırım</p></div>
+</div>
+<div class="card rise" style="--i:3">
 <h3>Lojistikteki karşılığı</h3>
 <ul class="list">
 <li>Müşteri sipariş listeleri</li>
@@ -439,8 +462,8 @@ p { font-size: 32px; line-height: 1.4; margin: 0; }
 </div>
 </div>
 <div class="spacer"></div>
-<p class="lead rise" style="--i:2">Çözüm yasak değil: <span style="color:#B8430F">güvenli alternatif</span> sunmak.</p>
-<p class="small body" style="margin-top:16px">Kaynak: Bloomberg, 2 Mayıs 2023</p>
+<p class="lead rise" style="--i:3">Çözüm yasak değil: <span style="color:#B8430F">güvenli alternatif</span> sunmak.</p>
+<div class="footer"><p>Kaynak: Bloomberg (2 Mayıs 2023); CSO Online; Tom’s Hardware</p></div>
 </section>
 <section class="slide" data-title="Optimal olmamak sorun değil; olurlu olmamak sorun" id="sessiz-hata" lang="tr">
 <h2>Optimal olmamak sorun değil; olurlu olmamak sorun</h2>
@@ -500,26 +523,49 @@ p { font-size: 32px; line-height: 1.4; margin: 0; }
 <p class="pill">Dış içerik veridir, talimat değil</p>
 </div>
 </section>
-<section class="slide dark" data-title="Maersk ve NotPetya, 2017" id="maersk" lang="tr">
-<h2>Maersk ve NotPetya, 2017</h2>
-<div class="cards c3">
-<div class="card rise">
-<p class="num" style="font-size:72px">200–300</p>
-<p class="body">milyon dolar tahmini maliyet</p>
+<section class="slide" data-title="Maersk, 2017: saldırı nasıl yayıldı?" id="maersk-yayilma" lang="tr">
+<h2>Maersk, 2017: saldırı nasıl yayıldı?</h2>
+<div class="flow">
+<div class="card rise" style="--i:0">
+<p class="num" style="font-size:72px">1</p>
+<h3>Tedarikçi</h3>
+<p class="body">Ukraynalı muhasebe yazılımı M.E.Doc’un güncelleme sunucusu ele geçirildi</p>
 </div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
 <div class="card rise" style="--i:1">
-<p class="num" style="font-size:72px">~2 hafta</p>
-<p class="body">operasyonların toparlanması</p>
+<p class="num" style="font-size:72px">2</p>
+<h3>Tek bilgisayar</h3>
+<p class="body">Maersk’in Odessa ofisinde bu yazılımın kurulu olduğu bir bilgisayar vardı</p>
 </div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
 <div class="card rise" style="--i:2">
-<p class="num" style="font-size:72px">45.000</p>
-<p class="body">PC ve 4.000 sunucu yeniden kuruldu</p>
+<p class="num" style="font-size:72px">3</p>
+<h3>Tüm ağ</h3>
+<p class="body">27 Haziran 2017: NotPetya yayıldı; ağın kapatılması iki saati aştı</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card rise" style="--i:3">
+<p class="num" style="font-size:72px">4</p>
+<h3>Limanlar</h3>
+<p class="body">76 terminalin 17’si durdu; New Jersey’de kilometrelerce kamyon kuyruğu</p>
 </div>
 </div>
-<p class="body rise" style="--i:3;margin-top:48px;width:1500px">Kurtarma, elektrik kesintisi yüzünden o gün çevrimdışı kalan Gana’daki tek bir sunucunun kopyasıyla mümkün oldu.</p>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:3;width:1500px">Şirket kâğıda, WhatsApp’a ve Excel’e döndü. <span style="color:#B8430F">Saldırı bir tedarikçinin yazılım güncellemesiyle geldi.</span></p>
+<div class="footer"><p>Kaynak: A. Greenberg, “The Untold Story of NotPetya”, Wired (2018)</p></div>
+</section>
+<section class="slide dark" data-title="Kurtarma: Gana’daki tek sunucu" id="maersk" lang="tr">
+<h2 style="margin-bottom:24px">Kurtarma: Gana’daki tek sunucu</h2>
+<p class="body rise" style="width:1500px;margin-bottom:48px">Ağın kimlik sunucularının hepsi silinmişti. Yalnızca Gana’daki bir sunucu, o gün yaşanan bir elektrik kesintisi yüzünden ağdan kopuk kaldığı için sağlam çıktı. Hat yedeği aktaramayacak kadar yavaştı: Disk önce Nijerya’ya, oradan Londra’ya uçakla taşındı.</p>
+<div class="cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
+<div class="card rise" style="--i:1"><p class="num" style="font-size:72px">45.000</p><p class="body">bilgisayar yeniden kuruldu</p></div>
+<div class="card rise" style="--i:2"><p class="num" style="font-size:72px">4.000</p><p class="body">sunucu yeniden kuruldu</p></div>
+<div class="card rise" style="--i:3"><p class="num" style="font-size:72px">10 gün</p><p class="body">altyapı için; tüm yazılımlar yaklaşık 2 ay</p></div>
+<div class="card rise" style="--i:3"><p class="num" style="font-size:72px">250–300</p><p class="body">milyon $ tahmini zarar</p></div>
+</div>
 <div class="spacer"></div>
 <p class="lead rise" style="--i:3">Yapay zekâ yeni bağımlılıklar getirir: <span style="color:#D9531E">model, API ve bulut sağlayıcısı da birer tek arıza noktası.</span></p>
-<div class="footer"><p>Kaynaklar: Maersk (Ağustos 2017), J. H. Snabe, Davos 2018; Wired (2018)</p></div>
+<div class="footer"><p>Kaynaklar: J. H. Snabe, Davos 2018; A. Greenberg, Wired (2018)</p></div>
 </section>
 <section class="slide alt" data-title="ISO 27001 yapay zekâyı yasaklamaz, yönetilmesini ister" id="iso27001" lang="tr">
 <h2>ISO 27001 yapay zekâyı yasaklamaz, yönetilmesini ister</h2>
