@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Optimal mi, Yeterince İyi mi? · Arvato Tech Talks 2026</title>
+<meta name="description" content="Yapay zekâ öncesi ve sonrası lojistikte karar verme: optimizasyon, ‘yeterince iyi’ çözümler, riskler ve yönetişim. Özay Özaydın, Arvato Tech Talks, Aralık 2026.">
+<link rel="canonical" href="https://ozay.github.io/talks/2026-arvato-good-enough/">
+<link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/deck/fonts/archivo.css">
+<link rel="stylesheet" href="../../assets/deck/deck.css">
+<style>
+/* ---- this deck's look (from the Claude Slides version; Dieter Rams: weniger, aber besser) ---- */
+/* Dieter Rams: Weniger, aber besser. Tek yazı ailesi, nötr zemin, tek sinyal rengi. */
+:root {
+  --ink: #1D1D1B;
+  --paper: #EFEDE8;
+  --paper2: #E3E0D9;
+  --charcoal: #262624;
+  --card: transparent;
+  --card-dark: transparent;
+  --accent: #D9531E;
+  --accent-ink: #B8430F;
+  --blue: #1D1D1B;
+  --blue-light: #EFEDE8;
+  --body: #55534E;
+  --body-dark: #B9B6AE;
+  --label: #6E6B65;
+  --line: #CFCBC2;
+}
+
+body { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; color: var(--ink); }
+
+.slide {
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+}
+.slide.dark { background: var(--charcoal); color: var(--paper); }
+.slide.alt { background: var(--paper2); }
+.slide.orange { background: var(--paper2); color: var(--ink); }
+
+h1 { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 120px; line-height: 1.04; font-weight: 600; letter-spacing: -3px; margin: 0; }
+h2 { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 72px; line-height: 1.1; font-weight: 600; letter-spacing: -1.5px; margin: 0 0 56px; }
+h3 { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 44px; line-height: 1.15; font-weight: 600; letter-spacing: -0.5px; margin: 0; }
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+
+.eyebrow { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 24px; letter-spacing: 3px; font-weight: 600; color: var(--label); margin: 0 0 20px; }
+.dark .eyebrow { color: var(--body-dark); }
+.orange .eyebrow { color: var(--accent-ink); }
+
+.lead { font-size: 44px; line-height: 1.3; }
+.body { color: var(--body); }
+.dark .body { color: var(--body-dark); }
+.small { font-size: 24px; line-height: 1.4; }
+.mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+.hl { color: var(--accent-ink); }
+.dark .hl { color: var(--accent); }
+.bl { color: var(--blue); }
+.dark .bl { color: var(--blue-light); }
+
+.footer { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; align-items: center; }
+.footer p { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 24px; color: var(--label); }
+.dark .footer p { color: var(--body-dark); }
+.pg { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 24px; color: var(--label); }
+.dark .pg { color: var(--body-dark); }
+.pg::after { content: counter(page); }
+
+.cards { display: grid; gap: 48px; }
+.c2 { grid-template-columns: 1fr 1fr; }
+.c3 { grid-template-columns: 1fr 1fr 1fr; }
+.card { background: transparent; border-top: 2px solid var(--accent); padding: 28px 0 0; display: flex; flex-direction: column; gap: 16px; }
+.card.blue { border-top-color: var(--ink); }
+.dark .card { background: transparent; }
+.dark .card.blue { border-top-color: var(--paper); }
+
+.num { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 120px; line-height: 1; font-weight: 600; letter-spacing: -3px; color: var(--accent-ink); margin: 0; }
+.dark .num { color: var(--accent); }
+.num.bl { color: var(--ink); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 16px; }
+.pill { font-size: 24px; background: transparent; border: 2px solid var(--line); padding: 10px 28px; border-radius: 999px; color: var(--ink); }
+
+.code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 32px; line-height: 1.7; background: var(--charcoal); color: var(--paper); padding: 48px 56px; border-radius: 8px; }
+
+.tbl { width: 100%; font-size: 32px; color: var(--ink); }
+
+.spacer { flex: 1; }
+
+.list { margin: 0; padding-left: 40px; font-size: 32px; line-height: 1.4; color: var(--body); }
+.dark .list { color: var(--body-dark); }
+.flow { display: flex; align-items: stretch; gap: 20px; }
+.flow .card { flex: 1; }
+.arrow { width: 48px; height: 0; align-self: center; color: #8A8780; border-width: 2px; }
+.statement { font-family: "Archivo", "Helvetica Neue", Arial, sans-serif; font-size: 72px; line-height: 1.15; font-weight: 600; letter-spacing: -1.5px; margin: 0; }
+.dot { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); margin-bottom: 48px; }
+
+.rise { }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+.fadein { }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---- fit to the shared engine ---- */
+:root {
+  --deck-bg: #E3E0D9; --deck-ink: #1D1D1B; --deck-muted: #6E6B65; --deck-accent: #D9531E;
+  --deck-font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --deck-bar-bg: #EFEDE8; --deck-bar-ink: #1D1D1B; --deck-bar-muted: #6E6B65; --deck-bar-line: #CFCBC2; --deck-bar-accent: #D9531E;
+  --deck-bar-h: 64px; --deck-speed: .4s;
+  color-scheme: light;
+}
+.deck-bar { border-top: 1px solid #CFCBC2; }
+.deck-track { height: 100%; margin: 0 26px; }
+.deck-track::before, .deck-track-fill { height: 2px; margin-top: -1px; border-radius: 0; }
+.deck-marker { transform: translate(-50%, -100%); }   /* the truck drives on the line */
+.deck-marker svg { width: 46px; height: 25px; display: block; }
+.arrow { flex: none; align-self: center; }
+.slide a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 8px; }
+.slide img { object-fit: cover; }
+.slide .pill { display: inline-block; }
+.slide-qr { position: absolute; right: 128px; bottom: 160px; --deck-qr-size: 200px; }
+</style>
+</head>
+<body>
+
+<main data-deck data-size="1920x1080" data-back="../../talks.html" data-back-label="Konuşmalar" aria-roledescription="sunum" aria-label="Sunum">
+
+<section class="slide dark" data-title="Optimal mi, Yeterince İyi mi?" id="cover" lang="tr">
+<svg class="fadein" aria-label="Dekoratif rota ağı: düğümler arasında gri bağlantılar ve turuncu vurgulu bir rota" width="640" height="824" viewBox="0 0 640 824" style="position:absolute;left:1152px;top:128px;width:640px;height:824px">
+<g stroke="#4A4945" stroke-width="2" fill="none">
+<path d="M80 120 L300 60 L560 180 L420 360 L180 300 Z"/>
+<path d="M180 300 L120 520 L340 600 L560 500 L420 360"/>
+<path d="M340 600 L260 760 L520 740 L560 500"/>
+<path d="M300 60 L420 360 M120 520 L420 360 M80 120 L180 300"/>
+</g>
+<path d="M80 120 L180 300 L420 360 L560 500 L520 740" stroke="#D9531E" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g fill="#B9B6AE">
+<circle cx="300" cy="60" r="10"/><circle cx="560" cy="180" r="10"/><circle cx="120" cy="520" r="10"/><circle cx="340" cy="600" r="10"/><circle cx="260" cy="760" r="10"/>
+</g>
+<g fill="#D9531E">
+<circle cx="80" cy="120" r="16"/><circle cx="180" cy="300" r="14"/><circle cx="420" cy="360" r="14"/><circle cx="560" cy="500" r="14"/><circle cx="520" cy="740" r="16"/>
+</g>
+</svg>
+<h1 class="rise" style="--i:1;width:1000px">Optimal mi, Yeterince İyi mi?</h1>
+<p class="lead body rise" style="--i:2;width:960px;margin-top:40px">Yapay zekâ öncesi ve sonrası lojistikte karar verme</p>
+<div class="spacer"></div>
+<p class="small body rise" style="--i:3;width:1668px;min-height:194px;box-sizing:border-box;flex:0 0 auto"><span data-words style="font-size:48px">Dr. Öğr. Üyesi Özay Özaydın</span><br>İstanbul Üniversitesi-Cerrahpaşa<br>Endüstri Mühendisliği Bölümü</p>
+</section>
+<section class="slide orange" data-title="Bugünün sorusu" id="soru" lang="tr">
+<div class="spacer"></div>
+<div class="dot"></div>
+<p class="statement rise" style="width:1500px">‘en iyisi’ <span data-words style="font-weight:300">vs</span> ‘zamanında gelen, yeterince iyisi’</p>
+<div class="spacer"></div>
+</section>
+<section class="slide" data-title="Aynı problem, iki dönem" id="iki-dunya" lang="tr">
+<h2 style="margin-bottom:24px">Aynı problem, iki dönem</h2>
+<p class="lead body" style="margin-bottom:48px">Yarın sabah 40 mağazaya 6 araçla sevkiyat planı</p>
+<div class="cards c2">
+<div class="card blue rise">
+<p class="eyebrow" style="color:#1D1D1B;margin:0">2015</p>
+<h3>Proje gibi</h3>
+<ol class="list">
+<li>Veri Excel dosyalarından toplanır</li>
+<li>OR uzmanı matematiksel modeli kurar</li>
+<li>Gurobi çözer, rapor hazırlanır</li>
+</ol>
+<p class="bl" style="font-weight:600">Süre: günler, haftalar</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="eyebrow" style="margin:0">2026</p>
+<h3>Sohbet gibi</h3>
+<ol class="list">
+<li>Planlamacı soruyu doğal dille sorar</li>
+<li>Yapay zekâ modeli ve kodu taslaklar</li>
+<li>Çözücü çözer, yapay zekâ açıklar</li>
+</ol>
+<p class="hl" style="font-weight:600">Süre: dakikalar</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Klasik yaklaşım: model, çözücü, uzman" id="klasik" lang="tr">
+<h2>Klasik yaklaşım: model, çözücü, uzman</h2>
+<div class="flow">
+<div class="card blue rise">
+<p class="num bl" style="font-size:72px">1</p>
+<h3>Uzman</h3>
+<p class="body">Problemi tanımlar, karar değişkenlerini ve kısıtları yazar</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card blue rise" style="--i:1">
+<p class="num bl" style="font-size:72px">2</p>
+<h3>Çözücü</h3>
+<p class="body">Gurobi, CPLEX: optimumu ya da optimuma uzaklığı bilinen çözümü bulur</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card blue rise" style="--i:2">
+<p class="num bl" style="font-size:72px">3</p>
+<h3>Planlamacı</h3>
+<p class="body">Sonucu uygular; koşullar değişince döngü baştan başlar</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="small body" style="margin-bottom:16px">Tipik uygulamalar</p>
+<div class="pills">
+<p class="pill">Talep tahmini</p>
+<p class="pill">Ağ tasarımı</p>
+<p class="pill">Araç rotalama</p>
+<p class="pill">Slotting</p>
+<p class="pill">İş gücü planlama</p>
+<p class="pill">Stok politikaları</p>
+</div>
+</section>
+<section class="slide" data-title="Klasik yaklaşımın iki yüzü" id="guc-zayif" lang="tr">
+<h2>Klasik yaklaşımın iki yüzü</h2>
+<table class="tbl rise">
+<tr><th style="width:50%;color:#1D1D1B">Güçlü yanlar</th><th style="width:50%;color:#B8430F">Zayıf yanlar</th></tr>
+<tr><td>Optimalite garantisi ya da bilinen gap</td><td>Model kurmak pahalı ve uzun sürer</td></tr>
+<tr><td>Açıklanabilir ve denetlenebilir</td><td>Uzman darboğazı: az kişi model kurabilir</td></tr>
+<tr><td>Kısıtlara kesin uyum</td><td>Değişen koşullara yavaş uyum</td></tr>
+<tr><td>Tekrarlanabilir sonuç</td><td>E-posta, belge gibi yapılandırılmamış veriyi kullanamaz</td></tr>
+</table>
+</section>
+<section class="slide dark" data-title="1956: Herbert Simon ve ‘satisficing’" id="simon" lang="tr" style="padding:128px 787px 160px 128px">
+<img src="herbert_simon_red_complete.jpg" id="881ac028" alt="Herbert A. Simon portresi, Richard Rappaport, 1987" style="position:absolute; top:0; right:0; width:723.1px; height:1080px">
+<h2 style="margin-bottom:32px">1956: Herbert Simon ve ‘satisficing’</h2>
+<p class="rise">Simon’a göre gerçek karar vericiler zaman, bilgi ve hesaplama gücüyle sınırlıdır. Bu yüzden optimumu değil, <span style="color:#D9531E">tatmin edici</span> çözümü ararlar.</p>
+<div class="spacer"></div>
+<div style="display:flex;flex-direction:column">
+<div class="rise" style="--i:1;display:flex;gap:40px;border-top:2px solid #4A4945;padding:24px 0">
+<p style="width:300px;flex-shrink:0;font-weight:600">satisfy + suffice</p>
+<p class="body">Tatmin etmek ve yetmek: ‘satisficing’ buradan gelir</p>
+</div>
+<div class="rise" style="--i:2;display:flex;gap:40px;border-top:2px solid #4A4945;padding:24px 0">
+<p style="width:300px;flex-shrink:0;font-weight:600">Sınırlı rasyonellik</p>
+<p class="body">Kararı veren insan da, makine de sınırlıdır</p>
+</div>
+<div class="rise" style="--i:3;display:flex;gap:40px;border-top:2px solid #4A4945;border-bottom:2px solid #4A4945;padding:24px 0">
+<p style="width:300px;flex-shrink:0;font-weight:600">1978</p>
+<p class="body">Karar verme çalışmalarıyla Nobel Ekonomi Ödülü</p>
+</div>
+</div>
+<div class="footer" style="width:1005px"><p>Portre: Richard Rappaport (1987), Wikimedia Commons, CC BY 3.0</p></div>
+</section>
+<section class="slide" data-title="Gurobi kullananlar bunu zaten biliyor" id="mipgap" lang="tr">
+<h2>Gurobi kullananlar bunu zaten biliyor</h2>
+<p class="code rise">model.Params.MIPGap&#160;&#160;&#160;= 0.01&#160;&#160;<span style="color:#E39A72"># %1 yakınsa yeter</span><br>model.Params.TimeLimit = 300&#160;&#160;&#160;<span style="color:#E39A72"># 5 dakikada dur</span><br>model.optimize()</p>
+<div class="spacer"></div>
+<div class="cards c3">
+<div class="card blue rise" style="--i:1">
+<h3>%0,01</h3>
+<p class="body">Gurobi’nin varsayılan MIPGap değeri</p>
+</div>
+<div class="card blue rise" style="--i:2">
+<h3>Pratikte</h3>
+<p class="body">Zaman sınırı, gevşek gap ve sezgisel başlangıç çözümleri</p>
+</div>
+<div class="card rise" style="--i:3">
+<h3>Yani</h3>
+<p class="body">Optimizasyon dünyası da hep ‘yeterince iyi’ ile çalıştı</p>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Peki asıl değişen ne?" id="degisim" lang="tr">
+<h2>Peki asıl değişen ne?</h2>
+<div class="cards c3">
+<div class="card rise">
+<p class="small body">Kim model kurabiliyor?</p>
+<h3>Uzman → Planlamacı</h3>
+<p class="body">Doğal dille soru sormak yetmeye başlıyor</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="small body">Ne kadar hızlı?</p>
+<h3>Haftalar → Saatler</h3>
+<p class="body">Model taslağı ve kodu dakikalar içinde hazır</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="small body">Hangi veriyle?</p>
+<h3>Tablo → Metin, görüntü</h3>
+<p class="body">E-posta, sözleşme, fotoğraf karara girebiliyor</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:3;width:1500px">Soru ‘optimal mi, yeterince iyi mi?’ değil. Soru: <span style="color:#B8430F">Kim, ne hızda, hangi veriyle</span> karar veriyor?</p>
+</section>
+<section class="slide alt" data-title="Yapay zekâ tek bir şey değil: üç rol" id="uc-rol" lang="tr">
+<h2>Yapay zekâ tek bir şey değil: üç rol</h2>
+<table class="tbl rise">
+<tr><th style="width:34%">Rol</th><th style="width:26%">Ne yapıyor?</th><th style="width:40%">Lojistik örneği</th></tr>
+<tr><td><b>Tahminci</b><br>makine öğrenmesi</td><td>Kararın girdisini iyileştirir</td><td>Talep, iade oranı, varış süresi tahmini</td></tr>
+<tr><td><b>Hızlandırıcı</b><br>öğrenen sezgiseller</td><td>Çözümü hızlandırır</td><td>Saniyeler içinde yeterince iyi rota</td></tr>
+<tr><td><b>Asistan</b><br>LLM ve ajanlar</td><td>Modeli insana açar</td><td>‘Yarın 3 araç eksik olursa ne olur?’</td></tr>
+</table>
+<div class="spacer"></div>
+<p class="lead body rise" style="--i:2">Üçü birbirine karıştırılınca beklentiler de karışıyor.</p>
+</section>
+<section class="slide" data-title="Çözücü üreticisi de yapay zekâyı kucaklıyor" id="asistan" lang="tr">
+<h2>Çözücü üreticisi de yapay zekâyı kucaklıyor</h2>
+<div class="cards c2">
+<div class="card blue rise">
+<h3>AI Modeling Assistant</h3>
+<p class="body">Düz metinle anlatılan problemi matematiksel modele ve Gurobi Python koduna çevirir</p>
+</div>
+<div class="card blue rise" style="--i:1">
+<h3>AI Modeling Prompt Engineer</h3>
+<p class="body">Hangi işin bir optimizasyon problemi olduğunu bulmaya yardım eder</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:2;width:1500px">Yapay zekâ çözücünün yerini almıyor; <span style="color:#B8430F">ona giden yolu kısaltıyor.</span></p>
+<p class="small body" style="margin-top:24px">Kaynak: Gurobi Optimization, basın bülteni, 13 Şubat 2025</p>
+</section>
+<section class="slide" data-title="En iyi sonuç hibrit mimariden çıkıyor" id="hibrit" lang="tr">
+<h2>En iyi sonuç hibrit mimariden çıkıyor</h2>
+<div class="flow">
+<div class="card blue rise">
+<p class="small body">Makine öğrenmesi</p>
+<h3>Tahmin eder</h3>
+<p class="body">Talep, iade, süre</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card blue rise" style="--i:1">
+<p class="small body">Çözücü, sezgisel</p>
+<h3>Karar verir</h3>
+<p class="body">Kısıtlara uyan plan</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card rise" style="--i:2">
+<p class="small body">LLM asistan</p>
+<h3>Açıklar</h3>
+<p class="body">Neden bu plan, ya şu olursa?</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card rise" style="--i:3;border-top-color:#1D1D1B">
+<p class="small body">Planlamacı</p>
+<h3>Onaylar</h3>
+<p class="body">Sahaya ne ineceğine o karar verir</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:3;width:1500px">Her katman en iyi bildiği işi yapar. <span style="color:#B8430F">İnsan onaylamadan hiçbir plan sahaya inmez.</span></p>
+</section>
+<section class="slide alt" data-title="Aynı problem, iki çözüm yolu" id="deney" lang="tr">
+<h2 style="margin-bottom:24px">Aynı problem, iki çözüm yolu</h2>
+<p class="body" style="margin-bottom:40px">8 mağaza, 2 araç, kapasite 100 birim · Batıdaki dört mağazanın talebi toplam 110 birim</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:64px">
+<div class="rise" style="display:flex;flex-direction:column;gap:16px">
+<h3>Haritaya bakarak · 56,6 km</h3>
+<div style="position:relative;width:800px;height:440px">
+<svg aria-label="Haritaya bakarak yapılan plan: batıdaki A, B, C, D tek araçta, doğudaki E, F, G, H diğer araçta" width="800" height="440" viewBox="0 0 800 440" style="position:absolute;left:0;top:0"><polyline points="400,235 460,25 550,115 610,265 520,415 400,235" fill="none" stroke="#8A8780" stroke-width="4" stroke-linejoin="round"/><polyline points="400,235 310,55 220,145 190,295 280,385 400,235" fill="none" stroke="#D9531E" stroke-width="4" stroke-linejoin="round"/><circle cx="220" cy="145" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="190" cy="295" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="280" cy="385" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="310" cy="55" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="550" cy="115" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="610" cy="265" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="520" cy="415" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="460" cy="25" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><rect x="391" y="226" width="18" height="18" fill="#1D1D1B"/></svg>
+<p class="small body" style="position:absolute;left:114px;top:128px;width:90px;margin:0;white-space:nowrap;text-align:right">A · 35</p>
+<p class="small body" style="position:absolute;left:84px;top:278px;width:90px;margin:0;white-space:nowrap;text-align:right">B · 30</p>
+<p class="small body" style="position:absolute;left:296px;top:380px;width:90px;margin:0;white-space:nowrap;text-align:left">C · 25</p>
+<p class="small body" style="position:absolute;left:204px;top:38px;width:90px;margin:0;white-space:nowrap;text-align:right">D · 20</p>
+<p class="small body" style="position:absolute;left:566px;top:98px;width:90px;margin:0;white-space:nowrap;text-align:left">E · 15</p>
+<p class="small body" style="position:absolute;left:626px;top:248px;width:90px;margin:0;white-space:nowrap;text-align:left">F · 20</p>
+<p class="small body" style="position:absolute;left:536px;top:402px;width:90px;margin:0;white-space:nowrap;text-align:left">G · 18</p>
+<p class="small body" style="position:absolute;left:476px;top:8px;width:90px;margin:0;white-space:nowrap;text-align:left">H · 15</p>
+</div>
+<p class="hl" style="font-weight:600">Araç 1 yükü 110/100: kapasite aşılıyor</p>
+</div>
+<div class="rise" style="--i:1;display:flex;flex-direction:column;gap:16px">
+<h3>Çözücüyle (Gurobi) · 56,9 km</h3>
+<div style="position:relative;width:800px;height:440px">
+<svg aria-label="Gurobi planı: A, B, C bir araçta; D, H, E, F, G diğer araçta" width="800" height="440" viewBox="0 0 800 440" style="position:absolute;left:0;top:0"><polyline points="400,235 220,145 190,295 280,385 400,235" fill="none" stroke="#1D1D1B" stroke-width="4" stroke-linejoin="round"/><polyline points="400,235 310,55 460,25 550,115 610,265 520,415 400,235" fill="none" stroke="#8A8780" stroke-width="4" stroke-linejoin="round"/><circle cx="220" cy="145" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="190" cy="295" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="280" cy="385" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="310" cy="55" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="550" cy="115" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="610" cy="265" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="520" cy="415" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><circle cx="460" cy="25" r="9" fill="#EFEDE8" stroke="#1D1D1B" stroke-width="2"/><rect x="391" y="226" width="18" height="18" fill="#1D1D1B"/></svg>
+<p class="small body" style="position:absolute;left:114px;top:128px;width:90px;margin:0;white-space:nowrap;text-align:right">A · 35</p>
+<p class="small body" style="position:absolute;left:84px;top:278px;width:90px;margin:0;white-space:nowrap;text-align:right">B · 30</p>
+<p class="small body" style="position:absolute;left:296px;top:380px;width:90px;margin:0;white-space:nowrap;text-align:left">C · 25</p>
+<p class="small body" style="position:absolute;left:204px;top:38px;width:90px;margin:0;white-space:nowrap;text-align:right">D · 20</p>
+<p class="small body" style="position:absolute;left:566px;top:98px;width:90px;margin:0;white-space:nowrap;text-align:left">E · 15</p>
+<p class="small body" style="position:absolute;left:626px;top:248px;width:90px;margin:0;white-space:nowrap;text-align:left">F · 20</p>
+<p class="small body" style="position:absolute;left:536px;top:402px;width:90px;margin:0;white-space:nowrap;text-align:left">G · 18</p>
+<p class="small body" style="position:absolute;left:476px;top:8px;width:90px;margin:0;white-space:nowrap;text-align:left">H · 15</p>
+</div>
+<p style="font-weight:600">Yükler 90 ve 88: tüm kısıtlara uyuyor</p>
+</div>
+</div>
+</section>
+<section class="slide dark" data-title="Araştırma da aynı uyarıyı yapıyor" id="arastirma" lang="tr">
+<h2 style="margin-bottom:24px">Araştırma da aynı uyarıyı yapıyor</h2>
+<p class="body" style="width:1500px;margin-bottom:48px">Refai ve Ahmed (2025, Neurocomputing): GPT-5, LLaMA 3.1 ve DeepSeek Math ile dört klasik optimizasyon problemi modellendi.</p>
+<div class="cards c2">
+<div class="card rise">
+<h3>Kısıtlar belirleyici</h3>
+<p class="body">Çözüm kalitesini en çok, kısıtların eksiksiz yakalanması belirliyor</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>Yanıltıcı ‘0,00’</h3>
+<p class="body">Bir örnekte kısıtların yalnızca yarısı yakalanmışken optimality gap 0,00 görünüyordu</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:2;width:1500px">‘Optimal’ görünen bir çözüm, <span style="color:#D9531E">yanlış problemin optimali</span> olabilir.</p>
+</section>
+<section class="slide" data-title="Dört risk, dört soru" id="riskler" lang="tr">
+<h2>Dört risk, dört soru</h2>
+<div class="cards" style="grid-template-columns:1fr 1fr 1fr 1fr">
+<div class="card rise">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:56px;height:56px;color:#B8430F" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+<h3>Veri sızıntısı</h3>
+<p class="body">Müşteri verisi halka açık bir sohbet botuna gidiyor mu?</p>
+</div>
+<div class="card rise" style="--i:1">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:56px;height:56px;color:#B8430F" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>
+<h3>Gölge YZ</h3>
+<p class="body">Onaysız hangi araçlar, hangi işlerde kullanılıyor?</p>
+</div>
+<div class="card rise" style="--i:2">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:56px;height:56px;color:#B8430F" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5v.5"/></svg>
+<h3>Sessiz hata</h3>
+<p class="body">İkna edici görünen plan kısıtlara gerçekten uyuyor mu?</p>
+</div>
+<div class="card rise" style="--i:3">
+<svg viewBox="0 0 24 24" aria-hidden="true" style="width:56px;height:56px;color:#B8430F" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2"/></svg>
+<h3>Ajan yetkisi</h3>
+<p class="body">Ajan, okuduğu bir e-postadaki gizli talimatla iş yapabilir mi?</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead body rise" style="--i:3">Fırsatı büyüten şey, riski de büyütüyor.</p>
+</section>
+<section class="slide" data-title="Samsung örneği, 2023" id="samsung" lang="tr">
+<h2>Samsung örneği, 2023</h2>
+<div class="cards c2">
+<div class="card rise" style="border-top-color:#1D1D1B">
+<p class="small hl" style="font-weight:600">Nisan 2023</p>
+<p class="body">Mühendisler kaynak kodunu ve toplantı notlarını ChatGPT’ye yapıştırdı</p>
+<p class="small hl" style="font-weight:600;margin-top:16px">Mayıs 2023</p>
+<p class="body">Şirket, çalışanların üretken yapay zekâ kullanımını kısıtladı</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>Lojistikteki karşılığı</h3>
+<ul class="list">
+<li>Müşteri sipariş listeleri</li>
+<li>Fiyat teklifleri ve sözleşmeler</li>
+<li>Teslimat adresleri: kişisel veri, KVKK</li>
+</ul>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:2">Çözüm yasak değil: <span style="color:#B8430F">güvenli alternatif</span> sunmak.</p>
+<p class="small body" style="margin-top:16px">Kaynak: Bloomberg, 2 Mayıs 2023</p>
+</section>
+<section class="slide" data-title="Optimal olmamak sorun değil; olurlu olmamak sorun" id="sessiz-hata" lang="tr">
+<h2>Optimal olmamak sorun değil; olurlu olmamak sorun</h2>
+<div class="cards c2">
+<div class="card blue rise">
+<h3>Yeterince iyi plan</h3>
+<p class="num bl">+%3</p>
+<p class="body">maliyet, ama tüm kısıtlara uyuyor: sahada çalışır</p>
+</div>
+<div class="card rise" style="--i:1">
+<h3>Hızlı ama olursuz plan</h3>
+<p class="num">−%5</p>
+<p class="body">maliyet, ama araç kapasitesini aşıyor: sahada çöker</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="pills rise" style="--i:2">
+<p class="pill">Otomatik kısıt doğrulama</p>
+<p class="pill">Çözücüyle çapraz kontrol</p>
+<p class="pill">Planlamacı onayı</p>
+<p class="pill" style="border-color:transparent;color:#55534E">Temsilî örnek</p>
+</div>
+</section>
+<section class="slide" data-title="Ajanlar ve ‘prompt injection’" id="ajan" lang="tr">
+<h2>Ajanlar ve ‘prompt injection’</h2>
+<div class="flow">
+<div class="card rise" style="border-top-color:#1D1D1B">
+<p class="num" style="font-size:72px;color:#1D1D1B">1</p>
+<h3>E-posta gelir</h3>
+<p class="body">Tedarikçiden, görünüşte sıradan</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card rise" style="--i:1;border-top-color:#1D1D1B">
+<p class="num" style="font-size:72px;color:#1D1D1B">2</p>
+<h3>Ajan okur</h3>
+<p class="body">Metnin içinde gizli bir talimat var</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card rise" style="--i:2">
+<p class="num" style="font-size:72px">3</p>
+<h3>Talimata uyar</h3>
+<p class="body">‘Bu sevkiyatı şu adrese yönlendir’</p>
+</div>
+<svg class="arrow" width="48" height="16" viewBox="0 0 48 16" aria-hidden="true"><path d="M0 8H44M36 2L44 8L36 14" fill="none" stroke="#8A8780" stroke-width="2"/></svg>
+<div class="card rise" style="--i:3">
+<p class="num" style="font-size:72px">4</p>
+<h3>İş yapar</h3>
+<p class="body">Ajanın yetkisiyle, kimse fark etmeden</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="small body" style="margin-bottom:16px">Kontroller</p>
+<div class="pills">
+<p class="pill">En az yetki</p>
+<p class="pill">Kritik işlemde insan onayı</p>
+<p class="pill">Her ajan işleminin kaydı</p>
+<p class="pill">Dış içerik veridir, talimat değil</p>
+</div>
+</section>
+<section class="slide dark" data-title="Maersk ve NotPetya, 2017" id="maersk" lang="tr">
+<h2>Maersk ve NotPetya, 2017</h2>
+<div class="cards c3">
+<div class="card rise">
+<p class="num" style="font-size:72px">200–300</p>
+<p class="body">milyon dolar tahmini maliyet</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="num" style="font-size:72px">~2 hafta</p>
+<p class="body">operasyonların toparlanması</p>
+</div>
+<div class="card rise" style="--i:2">
+<p class="num" style="font-size:72px">45.000</p>
+<p class="body">PC ve 4.000 sunucu yeniden kuruldu</p>
+</div>
+</div>
+<p class="body rise" style="--i:3;margin-top:48px;width:1500px">Kurtarma, elektrik kesintisi yüzünden o gün çevrimdışı kalan Gana’daki tek bir sunucunun kopyasıyla mümkün oldu.</p>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:3">Yapay zekâ yeni bağımlılıklar getirir: <span style="color:#D9531E">model, API ve bulut sağlayıcısı da birer tek arıza noktası.</span></p>
+<div class="footer"><p>Kaynaklar: Maersk (Ağustos 2017), J. H. Snabe, Davos 2018; Wired (2018)</p></div>
+</section>
+<section class="slide alt" data-title="ISO 27001 yapay zekâyı yasaklamaz, yönetilmesini ister" id="iso27001" lang="tr">
+<h2>ISO 27001 yapay zekâyı yasaklamaz, yönetilmesini ister</h2>
+<table class="tbl rise">
+<tr><th style="width:42%">Ek A kontrolü</th><th style="width:58%">Yapay zekâ için soru</th></tr>
+<tr><td><b>5.10</b> Kabul edilebilir kullanım</td><td>Hangi araç, hangi iş için kullanılabilir?</td></tr>
+<tr><td><b>5.12</b> Bilginin sınıflandırılması</td><td>Hangi veri hangi araca girebilir?</td></tr>
+<tr><td><b>5.19–5.21</b> Tedarikçi ilişkileri</td><td>YZ sağlayıcısı da bir tedarikçi: sözleşme, denetim</td></tr>
+<tr><td><b>5.23</b> Bulut hizmetleri</td><td>Veri nerede işleniyor, model eğitiminde kullanılıyor mu?</td></tr>
+<tr><td><b>8.12</b> Veri sızıntısını önleme</td><td>Sohbet botlarına aktarım nasıl izleniyor?</td></tr>
+</table>
+<div class="footer"><p>Referans: ISO/IEC 27001:2022, Ek A</p></div>
+</section>
+<section class="slide" data-title="Bir sonraki adım: ISO/IEC 42001" id="iso42001" lang="tr">
+<h2>Bir sonraki adım: ISO/IEC 42001</h2>
+<div class="cards c2">
+<div class="card blue rise">
+<p class="small bl" style="font-weight:600">ISO/IEC 27001</p>
+<h3>Bilgiyi korur</h3>
+<ul class="list">
+<li>Gizlilik</li>
+<li>Bütünlük</li>
+<li>Erişilebilirlik</li>
+</ul>
+</div>
+<div class="card rise" style="--i:1">
+<p class="small hl" style="font-weight:600">ISO/IEC 42001, 2023</p>
+<h3>Yapay zekâyı yönetir</h3>
+<ul class="list">
+<li>Risk ve etki değerlendirmesi</li>
+<li>Şeffaflık ve insan gözetimi</li>
+<li>YZ sistemlerinin yaşam döngüsü</li>
+</ul>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:2;width:1500px">Aynı yönetim sistemi yapısı: <span style="color:#B8430F">27001’i olan kurum, 42001’i mevcut sistemin üzerine kurabilir.</span></p>
+<div class="footer"><p>Kaynak: BSI, “ISO/IEC 27001 certified? Time to govern AI with ISO/IEC 42001”</p></div>
+</section>
+<section class="slide" data-title="AB Yapay Zekâ Yasası: Omnibus sonrası takvim" id="aiact" lang="tr">
+<h2>AB Yapay Zekâ Yasası: Omnibus sonrası takvim</h2>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:24px">
+<div class="rise" style="border-top:8px solid #1D1D1B;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+<p style="font-weight:700">Ağustos 2024</p>
+<p class="body small">Yasa yürürlüğe girdi</p>
+</div>
+<div class="rise" style="--i:1;border-top:8px solid #1D1D1B;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+<p style="font-weight:700">Şubat 2025</p>
+<p class="body small">Yasaklı uygulamalar</p>
+</div>
+<div class="rise" style="--i:1;border-top:8px solid #1D1D1B;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+<p style="font-weight:700">Ağustos 2025</p>
+<p class="body small">Genel amaçlı YZ modelleri</p>
+</div>
+<div class="rise" style="--i:2;border-top:8px solid #D9531E;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+<p class="hl" style="font-weight:700">2 Aralık 2027</p>
+<p class="body small">Yüksek riskli sistemler (Ek III), Ağustos 2026’dan ertelendi</p>
+</div>
+<div class="rise" style="--i:2;border-top:8px solid #D9531E;padding-top:24px;display:flex;flex-direction:column;gap:12px">
+<p class="hl" style="font-weight:700">2 Ağustos 2028</p>
+<p class="body small">Ürünlere gömülü yüksek riskli sistemler (Ek I)</p>
+</div>
+</div>
+<div class="spacer"></div>
+<div class="card rise" style="--i:3">
+<h3>Depo için önemli</h3>
+<p class="body">Çalışanlara görev dağıtan ya da performansını izleyen yapay zekâ sistemleri Ek III kapsamında yüksek riskli sayılabilir.</p>
+</div>
+<div class="footer"><p>Kaynak: Orrick, “EU AI Act Update: Digital Omnibus Finalizes 8 Compliance Changes”, Temmuz 2026</p></div>
+</section>
+<section class="slide orange" data-title="Masa tatbikatı" id="tatbikat" lang="tr">
+<p class="lead rise" style="width:1560px;font-weight:600">Pazartesi 09:00. Bir planlamacı, haftalık sipariş listesini teslimat adresleriyle birlikte kişisel bir YZ hesabına yükleyip rota önerisi aldığını söylüyor. Plan gerçekten iyi görünüyor.</p>
+<div class="spacer"></div>
+<ol class="list rise" style="--i:2;color:#1D1D1B;font-size:44px;line-height:1.5">
+<li>Bu bir bilgi güvenliği olayı mı?</li>
+<li>İlk 60 dakikada kim, ne yapar?</li>
+<li>Tekrar olmaması için hangi araç ve kural gerekir?</li>
+</ol>
+</section>
+<section class="slide" data-title="Yapay zekâyı kullanmadan önce üç soru" id="karar" lang="tr">
+<h2>Yapay zekâyı kullanmadan önce üç soru</h2>
+<div class="cards c3">
+<div class="card blue rise">
+<p class="num bl">1</p>
+<h3>Garanti mi, hız mı?</h3>
+<p class="body">Sözleşme ve kapasite kararlarında çözücü; günlük ‘ya şu olursa’ sorularında yapay zekâ</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="num">2</p>
+<h3>Hata yaparsa kim fark eder?</h3>
+<p class="body">Bedel yükseldikçe otomatik kontrol ve insan onayı şart</p>
+</div>
+<div class="card rise" style="--i:2;border-top-color:#1D1D1B">
+<p class="num" style="color:#1D1D1B">3</p>
+<h3>Bu veri bu araca girebilir mi?</h3>
+<p class="body">Cevap veri sınıflandırmasında: ISO 27001</p>
+</div>
+</div>
+</section>
+<section class="slide alt" data-title="Pazartesi sabahı ne yapılabilir?" id="pazartesi" lang="tr">
+<h2>Pazartesi sabahı ne yapılabilir?</h2>
+<div style="display:flex;flex-direction:column">
+<div class="rise" style="display:flex;gap:48px;align-items:center;border-top:2px solid #CFCBC2;padding:32px 0">
+<p class="num" style="font-size:72px;width:120px">01</p>
+<div style="display:flex;flex-direction:column;gap:8px"><h3>Envanter çıkarın</h3><p class="body">Kullanılan tüm yapay zekâ araçlarını listeleyin, gölge YZ dahil</p></div>
+</div>
+<div class="rise" style="--i:1;display:flex;gap:48px;align-items:center;border-top:2px solid #CFCBC2;padding:32px 0">
+<p class="num" style="font-size:72px;width:120px">02</p>
+<div style="display:flex;flex-direction:column;gap:8px"><h3>Veriyi araçlarla eşleyin</h3><p class="body">Veri sınıflandırma seviyelerini onaylı araçlara bağlayın</p></div>
+</div>
+<div class="rise" style="--i:2;display:flex;gap:48px;align-items:center;border-top:2px solid #CFCBC2;border-bottom:2px solid #CFCBC2;padding:32px 0">
+<p class="num" style="font-size:72px;width:120px">03</p>
+<div style="display:flex;flex-direction:column;gap:8px"><h3>Bir pilot seçin</h3><p class="body">Ölçülebilir, düşük riskli, insan onaylı: ör. slotting önerisi ya da iade sınıflandırma</p></div>
+</div>
+</div>
+</section>
+<section class="slide" data-title="Birlikte deneyelim: İÜC × Arvato" id="hackathon" lang="tr">
+<h2>Birlikte deneyelim: İÜC × Arvato</h2>
+<div class="cards c2">
+<div class="card blue rise">
+<p class="small bl" style="font-weight:600">DEVAM EDİYOR</p>
+<h3>Bitirme projesi</h3>
+<p class="body">Endüstri mühendisliği öğrencileri Arvato’nun gerçek bir problemi üzerinde çalışıyor</p>
+</div>
+<div class="card rise" style="--i:1">
+<p class="small hl" style="font-weight:600">BAHAR 2027</p>
+<h3>Ortak 2. Hackathon</h3>
+<p class="body">Tema önerisi: hibrit karar destek. Makine öğrenmesi, çözücü ve LLM, güvenli veriyle bir arada.</p>
+</div>
+</div>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:2;width:1500px">Bugünkü canlı deney, hackathon’un <span style="color:#B8430F">ilk görevi</span> olabilir.</p>
+</section>
+<section class="slide dark" data-title="Yeterince iyi. Yeterince hızlı. Yeterince güvenli." id="kapanis" lang="tr">
+<div class="spacer"></div>
+<h1 class="rise" style="width:1500px">Yeterince iyi.<br>Yeterince hızlı.<br><span style="color:#D9531E">Yeterince güvenli.</span></h1>
+<div class="spacer"></div>
+<p class="lead rise" style="--i:2">Teşekkürler · Sorular</p>
+<p class="small body" style="margin-top:16px;font-size:48px;font-weight:400;font-style:normal;letter-spacing:0;text-transform:none" data-fit="grow"> <a href="https://ozay.github.io">ozay.github.io</a> · <a href="mailto:ozay.ozaydin@iuc.edu.tr">ozay.ozaydin@iuc.edu.tr</a></p>
+<div class="slide-qr deck-qr"></div>
+</section>
+
+</main>
+
+<!-- the shared engine draws the controls; this truck rides its progress line -->
+<template id="deck-marker">
+  <svg viewBox="0 0 56 30" aria-hidden="true">
+    <rect x="0" y="2" width="36" height="20" rx="2" fill="#D9531E"/>
+    <path d="M38 8 H48 L55 15 V22 H38 Z" fill="#8A8780"/>
+    <circle cx="10" cy="25" r="4.5" fill="#8A8780"/><circle cx="28" cy="25" r="4.5" fill="#8A8780"/><circle cx="47" cy="25" r="4.5" fill="#8A8780"/>
+  </svg>
+</template>
+
+<script src="../../assets/deck/deck.js"></script>
+</body>
+</html>

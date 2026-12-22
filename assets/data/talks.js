@@ -25,6 +25,18 @@ window.SITE_TALK_TYPES = {
 
 window.SITE_TALKS = [
   {
+    date: "2026-12-22",
+    type: "invited",
+    lang: "tr",
+    titleTr: "Optimal mi, Yeterince İyi mi?",
+    titleEn: "Optimal or Good Enough?",
+    subtitleTr: "Yapay zekâ öncesi ve sonrası lojistikte karar verme",
+    subtitleEn: "Decision-making in logistics before and after AI",
+    event: "Arvato Tech Talks",
+    city: "",
+    slides: "talks/2026-arvato-good-enough/"
+  },
+  {
     date: "2026-09-23",
     type: "meeting",
     lang: "en",
