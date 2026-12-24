@@ -317,6 +317,7 @@ The theme works the same way, defaulting to the visitor's system preference.
 index.html  about.html  research.html  teaching.html  talks.html
 writing.html  post.html  chess.html  contact.html  404.html
 conferences.html
+wrapped-2026.html         full-screen year review, English only; no shared nav or styles
 funding.html              unlisted; see "Funding" below
 manuscripts.html          unlisted; see "The manuscript tracker"
 assets/

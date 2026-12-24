@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>2026 Wrapped — Özay Özaydın</title>
+<meta name="description" content="Özay Özaydın's 2026 in fourteen cards: calendar, travel, papers, peer reviews, teaching, TV, football and side quests.">
+<link rel="canonical" href="https://ozay.github.io/wrapped-2026.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2026 Wrapped — Özay Özaydın">
+<meta property="og:description" content="Özay Özaydın's 2026 in fourteen cards: calendar, travel, papers, peer reviews, teaching, TV, football and side quests.">
+<meta property="og:url" content="https://ozay.github.io/wrapped-2026.html">
+<meta property="og:site_name" content="Özay Özaydın">
+<meta name="author" content="Özay Özaydın">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--red:#ff4b33;--sun:#ffcf1a;--blue:#1c39e0;--pink:#ffb5d6;--plum:#2a0b36;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--plum);font:500 16px/1.45 Archivo,Arial,sans-serif;overflow:hidden}
+#s{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+#s::-webkit-scrollbar{display:none}
+section{flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;background:var(--b);color:var(--c);padding:44px max(22px,calc(50% - 300px)) 84px;display:flex;flex-direction:column}
+section>div{margin:auto 0;display:flex;flex-direction:column;gap:18px}
+h1,h2{font-stretch:118%;font-weight:850;font-size:clamp(30px,7.6vw,46px);line-height:1.05;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0;max-width:34em}
+.n{font-stretch:125%;font-weight:900;font-size:clamp(104px,33vw,210px);line-height:.8;letter-spacing:-.05em;margin:6px 0 4px -.04em}
+small{font-size:13.5px;line-height:1.4}
+svg{display:block;width:100%;height:auto}
+ol,ul{list-style:none;margin:0;padding:0}
+b{font-weight:800}
+#p{position:fixed;inset:14px max(22px,calc(50% - 300px)) auto;display:flex;gap:4px;z-index:2;pointer-events:none}
+#p i{flex:1;height:4px;border-radius:4px;background:currentColor;opacity:.28}#p i.on{opacity:1}
+nav{position:fixed;inset:auto max(22px,calc(50% - 300px)) 18px;display:flex;justify-content:space-between;z-index:2;pointer-events:none}
+button{pointer-events:auto;font:800 16px Archivo,Arial,sans-serif;height:48px;padding:0 22px;border-radius:24px;border:2px solid currentColor;background:var(--nb);color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid currentColor;outline-offset:3px}button[disabled]{visibility:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.bars li{display:grid;grid-template-columns:2.6em 1fr;align-items:center;font-weight:700;font-size:15px}
+.bars span{display:block;height:min(21px,2vh);background:currentColor;border-radius:0 11px 11px 0;position:relative}
+.bars span::after{content:attr(data-v);position:absolute;left:100%;margin-left:7px;line-height:min(21px,2vh)}
+.bars{display:grid;gap:2px;line-height:1.2;padding-right:34px}.bars .hi span{background:var(--red)}
+.line li{display:grid;grid-template-columns:3.2em 26px 1fr;gap:10px;position:relative;padding:5px 0;align-items:start}
+.line li::before{content:"";grid-column:2;grid-row:1;width:22px;height:22px;border:6px solid var(--plum);background:#fff;border-radius:50%;z-index:1}
+.line li::after{content:"";position:absolute;left:calc(3.2em + 16px);top:0;bottom:0;width:10px;background:var(--red)}
+.line li:first-child::after{top:14px}.line li:last-child::after{bottom:calc(100% - 20px)}
+.line time{grid-column:1;grid-row:1;font-weight:700}.line b{font-size:19px;line-height:1.15;font-stretch:112%}.line small{display:block}
+.rank li{display:grid;grid-template-columns:1.2em 1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-top:2px solid currentColor;font-weight:800;font-size:18px}
+.rank li:first-child{font-size:clamp(25px,6.6vw,36px);line-height:1.1;font-stretch:112%}
+.pap li{padding:14px 16px;background:var(--plum);color:#fff;border-radius:4px 22px 4px 4px;margin-bottom:10px}
+.pap b{display:block;font-size:18px;line-height:1.2;margin-bottom:5px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.grid b{display:block;font-size:clamp(36px,11vw,60px);line-height:1;font-stretch:118%;font-weight:900}
+.dots{display:grid;grid-template-columns:repeat(13,1fr);gap:5px;max-width:480px}.dots i{aspect-ratio:3/4;background:var(--blue);border-radius:2px 8px 2px 2px}.dots i.r{background:var(--red)}
+.steps li{padding:12px 0;border-top:2px solid currentColor;display:grid;grid-template-columns:5.2em 1fr;gap:10px}
+.eps{display:flex;flex-wrap:wrap;gap:4px;margin:5px 0 12px}.eps i{width:25px;height:25px;border-radius:5px;background:currentColor}
+.fx li{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;padding:8px 0;border-top:2px solid #ffffff55;font-weight:700}.fx b{font-size:25px;font-stretch:115%;background:var(--sun);color:var(--plum);padding:1px 12px;border-radius:6px}.fx li>:last-child{text-align:right}
+.q li{padding:9px 0;border-top:2px solid #ffffff44}
+blockquote{margin:0;font-weight:800;font-size:clamp(23px,6vw,34px);line-height:1.15;font-stretch:112%}
+.card{background:var(--plum);color:#fff;padding:20px;border-radius:4px 34px 4px 4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.card b{display:block;font-size:29px;line-height:1.05;font-stretch:115%;color:var(--sun)}
+summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer;text-decoration:underline}
+nav a{pointer-events:auto;align-self:center;padding:12px 10px;color:inherit;font-weight:800;font-size:14px}nav a:focus-visible{outline:3px solid currentColor}
+</style></head><body>
+<div id="p" aria-hidden="true"></div>
+<main id="s" tabindex="0" aria-label="Your 2026 in fourteen cards">
+<section style="--b:var(--red);--c:var(--plum)"><div>
+<svg viewBox="0 -14 330 414" style="max-height:56vh" role="img" aria-label="2026"><defs><g id="y" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M28 70a55 55 0 0 1 110 0c0 50-110 68-110 115h112"/><path d="M190 70a55 55 0 0 1 110 0v60a55 55 0 0 1-110 0z"/><path d="M28 270a55 55 0 0 1 110 0c0 50-110 68-110 115h112" transform="translate(0 -8)"/><path d="M285 212c-60 15-95 65-95 110a55 52 0 1 0 110 0a55 52 0 1 0-110 0"/></g></defs><use href="#y" stroke="#2a0b36" stroke-width="42"/><use href="#y" stroke="#ffcf1a" stroke-width="28"/><use href="#y" stroke="#1c39e0" stroke-width="10"/></svg>
+<h1>Özay, that was a year.</h1><p>Eight cities, one very patient inbox and a silo you couldn't leave. Swipe, or use the buttons.</p></div></section>
+
+<section style="--b:var(--sun);--c:var(--plum)"><div><h2>Your calendar never sat still</h2><p class="n" style="font-size:clamp(84px,24vw,170px)">986</p><p>calendar entries. Without routines, meals and TV, 603 remain. Here they are by month.</p><ol class="bars" id="m"></ol><p>February was your breather. December wins with a week to go. Your busiest weekday was Wednesday.</p></div></section>
+
+<section style="--b:var(--pink);--c:var(--plum)"><div><h2>You made nine stops in eight cities</h2><ol class="line" id="t"></ol><p>Five Turkish Airlines flights and seven long drives made it onto the calendar.</p></div></section>
+
+<section style="--b:var(--blue);--c:#fff"><div><h2>Your most-played collaborator: Füsun Ülengin</h2><p>Counted by calendar entries.</p></div></section>
+
+<section style="--b:var(--red);--c:var(--plum)"><div><h2>Three new releases</h2><ol class="pap"><li><b>Empowering electric vehicle adoption: charging station placement</b><small>Journal of Advanced Transportation, February</small></li><li><b>Value propositions in smart city business models</b><small>Taylor &amp; Francis, April</small></li><li><b>The global synchronization gap: Industry 4.0</b><small>Industry and Higher Education, October</small></li></ol><p>Charging stations, smart cities, education. Nobody could file you under one genre.</p></div></section>
+
+<section style="--b:var(--white);--c:var(--plum)"><div><h2>You were Reviewer 2. Also 3 to 26.</h2><div class="dots" id="d" role="img" aria-label="26 review rounds"></div><div class="grid"><p><b>26</b>review rounds</p><p><b>20</b>manuscripts</p><p><b>16</b>journals</p></div><p>One paper came back to you three times (in red). In October you also became an ACM Certified Reviewer, in case anyone still had doubts.</p></div></section>
+
+<section style="--b:var(--plum);--c:#fff"><div><h2>Comeback of the year: the thesis paper</h2><ol class="steps"><li><b>No</b><span>First journal</span></li><li><b>No</b><span>Second journal</span></li><li><b>No</b><span>Third journal</span></li><li><b>16 Nov</b><span>You retired it for good.</span></li><li style="color:var(--sun)"><b>7 Dec</b><span>You un-retired it.</span></li></ol><p>"For good" lasted 21 days.</p></div></section>
+
+<section style="--b:var(--sun);--c:var(--plum)"><div><h2>Your biggest live audience</h2><p class="n">177</p><p>places on two undergraduate class lists this autumn: 96 in Multivariate Functions and 81 in Technical English I.</p><div class="grid"><p><b>34</b>classes on the calendar</p><p><b>24</b>graduation project slots</p><p><b>6</b>start-up sessions at Tech Istanbul</p></div><p>You also opened Innovate 360 for the student club you advise, and closed the year with a tech talk at Arvato.</p></div></section>
+
+<section style="--b:var(--pink);--c:var(--plum)"><div><h2>You were the help desk for world transport research</h2><div class="grid" style="grid-template-columns:1fr 1fr"><p><b>41</b>email threads you answered or started about WCTR 2026 papers</p><p><b>33</b>authors invited to the WCTRS 50th anniversary brochure</p></div><p>Authors chased their papers from Zürich, Montréal, Brisbane, Doha and Tokyo.</p></div></section>
+
+<section style="--b:var(--plum);--c:#fff"><div><h2>Then summer came, and you went underground</h2><div id="e"></div><p>41 episode slots on the calendar, starting 20 July. Silo got three seasons' worth, sometimes at two in the afternoon. Black Bird was over in five days.</p></div></section>
+
+<section style="--b:var(--blue);--c:#fff"><div><h2>Six Fenerbahçe nights, no defeats</h2><ol class="fx" id="f"></ol><p>Four wins, two draws, eight goals scored and three let in. You put the UEFA draws in the calendar too.</p></div></section>
+
+<section style="--b:var(--red);--c:var(--plum)"><div><h2>The table was usually full</h2><p class="n">17</p><p>dinners, breakfasts, parties, beers and cigars with friends and colleagues. Thirteen of them came after mid-August.</p><ol class="steps"><li><b>26 Jul</b><span>Cigars, barbecue and beer: eight hours booked</span></li><li><b>18 Sep</b><span>Housewarming</span></li><li><b>19 Sep</b><span>Pizza party</span></li><li><b>20 Sep</b><span>Breakfast, somehow</span></li><li><b>28 Nov</b><span>An offline reading party, tea included</span></li></ol></div></section>
+
+<section style="--b:var(--plum);--c:#fff"><div><h2>Side quests</h2>
+<svg viewBox="0 0 400 190" role="img" aria-label="Your devices as Jupiter and its moons"><g fill="none" stroke="#ffffff55" stroke-width="1.5"><circle cx="20" cy="85" r="120"/><circle cx="20" cy="85" r="190"/><circle cx="20" cy="85" r="262"/><circle cx="20" cy="85" r="335"/></g><circle cx="20" cy="85" r="78" fill="#ff4b33"/><path d="M-50 58h142M-55 100h150" stroke="#ffb5d6" stroke-width="11"/><circle cx="140" cy="85" r="9" fill="#ffcf1a"/><circle cx="210" cy="85" r="8" fill="#fff"/><circle cx="282" cy="85" r="14" fill="#ffb5d6"/><circle cx="355" cy="85" r="12" fill="#6f86ff"/><g fill="#fff" font-size="13.5" font-weight="700" text-anchor="middle" font-family="Archivo,Arial"><text x="42" y="84">Jupiter</text><text x="140" y="118">Io</text><text x="210" y="118">Europa</text><text x="282" y="118">Ganymede</text><text x="355" y="118">Callisto</text><g font-weight="500"><text x="140" y="135">iPhone</text><text x="210" y="135">Mac mini</text><text x="282" y="135">Duo</text><text x="355" y="135">iPad</text></g></g></svg>
+<ul class="q"><li><b>Named your devices</b> after Jupiter and its moons. The laptop got to be Jupiter.</li><li><b>Kept building Baseline,</b> your own app, and planned a chores tab. The cat's fountain features heavily.</li><li><b>Took on Linux</b> on a ThinkPad, for fun.</li><li><b>Asked for an art critic</b> for your first painting: a flame turning into a plant.</li><li><b>Assembled an Aeron.</b> A year this full needs a good chair.</li></ul></div></section>
+
+<section style="--b:var(--sun);--c:var(--plum)"><div><h2>Your 2026 title: Corresponding Author</h2><div class="card"><p><b>986</b>calendar entries</p><p><b>8</b>cities</p><p><b>3</b>papers out</p><p><b>26</b>review rounds</p><p><b>177</b>class places</p><p><b>41</b>WCTR threads</p><p><b>24</b>Silo slots</p><p><b>0</b>Fenerbahçe defeats</p></div><p><b>Next stops in 2027:</b> co-chairing ISAHP, hosting LMSCM on 14–15 October, WCTRS turning 50, and an 08:00 walk before all of it.</p>
+<details><summary>How this was counted</summary><small>From your calendars, Gmail, Todoist, notes and Claude chats up to 24 December 2026. A calendar entry shows a plan, so anything you cancelled without deleting still counts. Duplicates between calendars were merged. Reviews are those with a thank-you email or a completed task, so the true number may be higher. Papers are those with a publication email.</small></details></div></section>
+</main>
+<nav><button id="a">Back</button><a href="index.html">ozay.github.io</a><button id="z">Next</button></nav>
+<script>{
+const $=i=>document.getElementById(i),h=(i,a,f)=>$(i).innerHTML=a.map(f).join('');
+h('m',[['Jan',43],['Feb',20],['Mar',30],['Apr',42],['May',27],['Jun',45],['Jul',60],['Aug',35],['Sep',60],['Oct',76],['Nov',74],['Dec',91]],([a,v])=>`<li class="${v>90?'hi':''}">${a}<span data-v="${v}" style="width:${v/91*100}%"></span></li>`);
+h('t',[['May','Leipzig','ITF Summit, with a gala dinner'],['Jul','Toulouse','WCTR 2026'],['Aug','Antalya','By car'],['Sep','Ordu','One day on the Black Sea'],['Sep','Sinop','On the road by 05:00'],['Oct','Eskişehir','UGTAK'],['Nov','Antalya, again','COP31 week and a concert'],['Nov','Konya','Smart city focus groups'],['Dec','Munich','Alte Pinakothek and Sammlung Schack']],([a,b,c])=>`<li><time>${a}</time><div><b>${b}</b><small>${c}</small></div></li>`);
+h('d',[...Array(26)],(_,i)=>`<i class="${i<3?'r':''}"></i>`);
+h('e',[['Silo',24,'#ffcf1a'],['Arcane',9,'#ffb5d6'],['Black Bird',6,'#ff4b33'],['Ted Lasso',1,'#6f86ff'],['Old Dog, New Tricks',1,'#fff']],([a,v,c])=>`<b>${a}, ${v}</b><div class="eps" style="color:${c}">${'<i></i>'.repeat(v)}</div>`);
+h('f',[['Fenerbahçe','1–0','Górnik Zabrze'],['Górnik Zabrze','1–1','Fenerbahçe'],['Fenerbahçe','2–0','Sturm Graz'],['Sturm Graz','0–1','Fenerbahçe'],['Fenerbahçe','1–1','Lyon'],['Lyon','1–2','Fenerbahçe']],([a,s,b])=>`<li><span>${a}</span><b>${s}</b><span>${b}</span></li>`);
+const s=$('s'),c=[...s.children];let k=0;h('p',c,()=>'<i></i>');
+const show=()=>{k=Math.round(s.scrollLeft/s.clientWidth);[...$('p').children].forEach((e,i)=>e.classList.toggle('on',i<=k));const q=getComputedStyle(c[k]);for(const e of [$('p'),document.querySelector('nav')]){e.style.color=q.color;e.style.setProperty('--nb',q.backgroundColor)}$('a').disabled=!k;$('z').textContent=k==c.length-1?'Again':'Next'};
+const go=i=>s.scrollTo({left:i*s.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+$('a').onclick=()=>go(k-1);$('z').onclick=()=>go(k==c.length-1?0:k+1);
+s.addEventListener('scroll',show,{passive:true});
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'){e.preventDefault();go(Math.min(k+1,c.length-1))}if(e.key=='ArrowLeft'){e.preventDefault();go(Math.max(k-1,0))}});
+addEventListener('resize',()=>{s.scrollLeft=k*s.clientWidth;show()});show();
+}</script></body></html>

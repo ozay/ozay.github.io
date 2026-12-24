@@ -7,7 +7,7 @@ window.I18N = {
     /* nav + chrome */
     navHome: "Home", navAbout: "About", navResearch: "Research", navTeaching: "Teaching",
     navWriting: "Writing", navContact: "Contact", navTalks: "Talks", navFunding: "Funding",
-    navChess: "Chess", navConferences: "Conferences",
+    navChess: "Chess", navWrapped: "2026 Wrapped", navConferences: "Conferences",
     navAcademic: "Academic", navPersonal: "Personal", navTed: "TED",
     menu: "Menu", themeToggle: "Toggle colour theme", skipLink: "Skip to content",
     roleLine: "Assistant Professor, Industrial Engineering",
@@ -158,7 +158,7 @@ window.I18N = {
   tr: {
     navHome: "Ana Sayfa", navAbout: "Hakkımda", navResearch: "Araştırma", navTeaching: "Dersler",
     navWriting: "Yazılar", navContact: "İletişim", navTalks: "Konuşmalar", navFunding: "Fonlar",
-    navChess: "Satranç", navConferences: "Kongreler",
+    navChess: "Satranç", navWrapped: "2026 Özeti", navConferences: "Kongreler",
     navAcademic: "Akademik", navPersonal: "Kişisel", navTed: "TED",
     menu: "Menü", themeToggle: "Renk temasını değiştir", skipLink: "İçeriğe geç",
     roleLine: "Dr. Öğretim Üyesi, Endüstri Mühendisliği",
