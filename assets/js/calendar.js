@@ -1,8 +1,9 @@
 /* The linear calendar (calendar.html): a year with one row per month and one
    column per day, after the LYT Linear Calendar by Nick Milo.
 
-   Entries live in this browser's local storage and nowhere else. Export and
-   Import carry them to another one. Two layers come from the site's
+   Entries live in this browser's local storage. If sync is set up they are also
+   kept in a private GitHub repository, never in this public one. Export and
+   Import work either way. Two layers come from the site's
    own data: conferences (assets/data/conferences.js) and Turkish public
    holidays (assets/data/holidays.js). Editing one of those stores a copy here
    under the original's key, which then stands in for it; deleting one lists its
@@ -36,6 +37,16 @@
     lcImpTitle: "Import a calendar", lcReplace: "Replace", lcMerge: "Merge", lcUndo: "Undo",
     lcImpText: (f, h) => `The file holds ${f} ${f === 1 ? "entry" : "entries"}; this browser holds ${h}. Merge keeps both, and where the same entry is in both, the file wins. Replace drops what is here.`,
     lcImpBad: "That file is not a calendar exported from this page.",
+    lcSync: "Sync", lcSyncOn: "Synced", lcSyncing: "Syncing…", lcSyncOff: "Not synced",
+    lcSyncTitle: "Sync between devices", lcToken: "Token", lcConnect: "Connect", lcSyncNow: "Sync now", lcDisconnect: "Disconnect this device",
+    lcPrivacySync: "Entries are saved in this browser and in your private GitHub repository. Nothing is added to this website.",
+    lcSyncedAt: s => `This device is connected. Last synced: ${s}.`, lcNever: "not yet",
+    lcE_token: "GitHub did not accept the token. It may be mistyped, expired or revoked.",
+    lcE_repo: "The token cannot see ozay/calendar-data. Check that the repository exists and that the token was given access to it.",
+    lcE_public: "ozay/calendar-data is public, so nothing was sent. Make it private and try again.",
+    lcE_write: "The token can read the repository but not save to it. It needs Contents: Read and write.",
+    lcE_file: "calendar.json in the repository could not be read, so it was left as it is.",
+    lcE_net: "GitHub could not be reached. Changes are kept here and will be sent later.",
     lcDeleted: "Entry deleted.", lcCatDeleted: "Category deleted.", lcImported: "Calendar imported.",
     lcNoStore: "This browser refused to save the change. Export a copy before closing the page.",
     lcBadStore: "The calendar saved in this browser could not be read. It was set aside, not deleted.",
@@ -62,6 +73,16 @@
     lcImpTitle: "Takvim içe aktar", lcReplace: "Değiştir", lcMerge: "Birleştir", lcUndo: "Geri al",
     lcImpText: (f, h) => `Dosyada ${f}, bu tarayıcıda ${h} kayıt var. Birleştir ikisini de tutar; aynı kayıt ikisinde de varsa dosyadaki geçerli olur. Değiştir buradakileri siler.`,
     lcImpBad: "Bu dosya bu sayfadan dışa aktarılmış bir takvim değil.",
+    lcSync: "Eşitle", lcSyncOn: "Eşitlendi", lcSyncing: "Eşitleniyor…", lcSyncOff: "Eşitlenmedi",
+    lcSyncTitle: "Cihazlar arasında eşitle", lcToken: "Anahtar", lcConnect: "Bağlan", lcSyncNow: "Şimdi eşitle", lcDisconnect: "Bu cihazın bağlantısını kes",
+    lcPrivacySync: "Kayıtlar bu tarayıcıda ve özel GitHub deponuzda saklanır. Bu siteye hiçbir şey eklenmez.",
+    lcSyncedAt: s => `Bu cihaz bağlı. Son eşitleme: ${s}.`, lcNever: "henüz yok",
+    lcE_token: "GitHub anahtarı kabul etmedi. Yanlış yazılmış, süresi dolmuş veya iptal edilmiş olabilir.",
+    lcE_repo: "Anahtar ozay/calendar-data deposunu göremiyor. Deponun var olduğunu ve anahtara erişim verildiğini kontrol edin.",
+    lcE_public: "ozay/calendar-data herkese açık olduğu için hiçbir şey gönderilmedi. Depoyu özel yapıp yeniden deneyin.",
+    lcE_write: "Anahtar depoyu okuyabiliyor ama kaydedemiyor. Contents: Read and write izni gerekli.",
+    lcE_file: "Depodaki calendar.json okunamadı; olduğu gibi bırakıldı.",
+    lcE_net: "GitHub'a ulaşılamadı. Değişiklikler burada saklanıyor, sonra gönderilecek.",
     lcDeleted: "Kayıt silindi.", lcCatDeleted: "Kategori silindi.", lcImported: "Takvim içe aktarıldı.",
     lcNoStore: "Tarayıcı değişikliği kaydetmedi. Sayfayı kapatmadan önce bir kopyasını dışa aktarın.",
     lcBadStore: "Bu tarayıcıdaki takvim okunamadı. Silinmedi, kenara ayrıldı.",
@@ -118,20 +139,28 @@
     return { v: 1, items, cats, hidden: strings(raw.hidden), removed: strings(raw.removed) };
   }
   let trouble = null;
+  /* What sync remembers: `base`, the calendar as last agreed with GitHub, its
+     blob `sha`, and shas it replaced a moment ago (see fetchRemote). */
+  const META = KEY + "-sync", TOKEN = KEY + "-token";
+  const readMeta = () => { try { return JSON.parse(localStorage.getItem(META)) || {}; } catch (e) { return {}; } };
+  let meta = readMeta();
+  function writeMeta(m) { meta = m; try { localStorage.setItem(META, JSON.stringify(m)); } catch (e) { /* kept in memory */ } }
   function load() {
     let txt = null;
     try { txt = localStorage.getItem(KEY); } catch (e) { return blank(); }
-    if (!txt) return blank();
+    /* No calendar here means lost storage, not a wish to delete everything:
+       forget the base, so that sync brings the entries back. */
+    if (!txt) { if (meta.base) writeMeta({}); return blank(); }
     try { const c = clean(JSON.parse(txt)); if (c) return c; } catch (e) { /* set aside below */ }
     try { localStorage.setItem(KEY + "-unreadable-" + Date.now(), txt); } catch (e) { /* ignore */ }
-    trouble = "lcBadStore";
+    trouble = "lcBadStore"; writeMeta({});
     return blank();
   }
   let state = load();
   function save() {
     try { localStorage.setItem(KEY, JSON.stringify(state)); }
     catch (e) { toast(t("lcNoStore")); }
-    render();
+    render(); syncSoon();
   }
   const catName = c => c.name || t("lcCat_" + c.id) || t("lcCatNew");
   const colour = n => `var(--series-${n})`;
@@ -535,9 +564,148 @@
   function toast(msg, before) {
     const box = $("#lc-toast"), b = box.querySelector("button");
     box.querySelector("span").textContent = msg; b.hidden = !before; box.hidden = false;
-    b.onclick = () => { state = JSON.parse(before); box.hidden = true; save(); };
+    /* Undo only this one change: something may have arrived by sync since. */
+    const was = before && JSON.parse(before), after = JSON.parse(JSON.stringify(state));
+    b.onclick = () => { state = merge(after, was, state); box.hidden = true; save(); };
     clearTimeout(toastTimer); toastTimer = setTimeout(() => { box.hidden = true; }, 9000);
   }
+
+  /* ----------------------------------------------------------- sync --- */
+  /* The calendar is one JSON file in a private repository. Every sync reads it,
+     merges three ways against the last agreed copy, and writes back if this
+     device had something new. What only one side changed is taken from that
+     side; if both changed the same entry this device wins, and an edit beats a
+     deletion. Hidden categories are a matter of view and stay on the device. */
+  const API = "https://api.github.com/repos/ozay/calendar-data";
+  const same = (a, b) => a === b || !!a && !!b && JSON.stringify(a, Object.keys(a).sort()) === JSON.stringify(b, Object.keys(b).sort());
+  function three(base, mine, theirs) {
+    const [B, M, T] = [base, mine, theirs].map(l => new Map(l.map(x => [x.id, x])));
+    return [...new Set([...T.keys(), ...M.keys()])].map(id => {
+      const b = B.get(id), m = M.get(id), r = T.get(id);
+      return same(m, b) ? r : same(r, b) ? m : m || r;
+    }).filter(Boolean);
+  }
+  const asIds = l => l.map(id => ({ id }));
+  function merge(base, mine, theirs) {
+    const cats = three(base.cats, mine.cats, theirs.cats);
+    return clean(JSON.parse(JSON.stringify({
+      v: 1, items: three(base.items, mine.items, theirs.items), cats: cats.length ? cats : mine.cats, hidden: mine.hidden,
+      removed: three(asIds(base.removed), asIds(mine.removed), asIds(theirs.removed)).map(x => x.id)
+    })));
+  }
+  const byId = l => [...l].sort((a, b) => a.id < b.id ? -1 : 1).map(x => JSON.stringify(x, Object.keys(x).sort()));
+  const sig = s => JSON.stringify([byId(s.items), byId(s.cats), [...s.removed].sort()]);
+  const shared = s => ({ v: 1, items: s.items, cats: s.cats, removed: s.removed });
+
+  const getToken = () => { try { return localStorage.getItem(TOKEN); } catch (e) { return null; } };
+  const fail = code => Object.assign(new Error(code), { code });
+  async function api(path, token, opt = {}) {
+    let r;
+    try {
+      r = await fetch(API + path, { cache: "no-store", ...opt, headers: { Accept: "application/vnd.github+json", Authorization: "Bearer " + token, "X-GitHub-Api-Version": "2022-11-28" } });
+    } catch (e) { throw fail("net"); }
+    if (r.status === 401) throw fail("token");
+    if (r.status >= 500 || r.status === 429 || (r.status === 403 && r.headers.get("x-ratelimit-remaining") === "0")) throw fail("net");
+    return r;
+  }
+  async function checkRepo(token) {
+    const r = await api("", token);
+    if (!r.ok) throw fail("repo");
+    if ((await r.json()).private !== true) throw fail("public");
+  }
+  async function fetchRemote(token) {
+    const r = await api("/contents/calendar.json", token);
+    if (r.status === 404) return { sha: null, data: { ...blank(), cats: [], none: true } };
+    if (!r.ok) throw fail("repo");
+    const j = await r.json();
+    /* GitHub can serve the previous version for a moment after a save. Taken
+       at face value that would look like someone undoing it. */
+    if (meta.base && (meta.old || []).some(o => o.sha === j.sha && Date.now() - o.t < 12e4)) return { sha: meta.sha, data: meta.base };
+    let data = null;
+    try { data = clean(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\s/g, "")), c => c.charCodeAt(0))))); } catch (e) { /* below */ }
+    if (!data) throw fail("file");
+    return { sha: j.sha, data };
+  }
+  function encode(s) {
+    let bin = ""; new TextEncoder().encode(JSON.stringify(s, null, 1)).forEach(b => { bin += String.fromCharCode(b); });
+    return btoa(bin);
+  }
+  const busyHere = () => drag || document.querySelector("dialog[open]:not(#lc-sync-dlg)");
+
+  let checked = null, running = false, again = false, timer, syncState = "", syncErr = null;
+  function syncSoon(wait = 1500) { if (!getToken()) return; clearTimeout(timer); timer = setTimeout(syncNow, wait); }
+  async function syncNow() {
+    const token = getToken(); if (!token) return;
+    clearTimeout(timer);
+    if (running) { again = true; return; }
+    if (busyHere()) { syncSoon(3000); return; }
+    running = true; again = false; syncState = "busy"; showSync();
+    try {
+      if (checked !== token) { await checkRepo(token); checked = token; }
+      for (let tries = 0; ; tries++) {
+        const remote = await fetchRemote(token);
+        if (getToken() !== token) return;
+        if (busyHere()) { again = true; break; }
+        const next = remote.data.none ? state : merge(meta.base || blank(), state, remote.data);
+        if (sig(next) !== sig(state)) {
+          state = next;
+          try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { toast(t("lcNoStore")); }
+          render();
+        }
+        const sent = JSON.parse(JSON.stringify(shared(state)));
+        let sha = remote.sha, old = meta.old || [];
+        if (remote.data.none || sig(sent) !== sig(remote.data)) {
+          const r = await api("/contents/calendar.json", token, { method: "PUT", body: JSON.stringify({ message: "Update the calendar", content: encode(sent), ...(sha ? { sha } : {}) }) });
+          if ((r.status === 409 || r.status === 422) && tries < 4) { await new Promise(ok => setTimeout(ok, 700 * (tries + 1))); continue; }
+          if (r.status === 403 || r.status === 404) throw fail("write");
+          if (!r.ok) throw fail("net");
+          if (sha) old = [...old, { sha, t: Date.now() }].slice(-10);
+          sha = (await r.json()).content.sha;
+        }
+        if (getToken() !== token) return;
+        writeMeta({ base: sent, sha, old: old.filter(o => o.sha !== sha), at: Date.now() });
+        if (sig(state) !== sig(sent)) again = true;
+        break;
+      }
+      syncState = "ok"; syncErr = null;
+    } catch (e) {
+      syncState = "bad"; syncErr = e.code || "net"; checked = null;
+      if (!e.code) console.error(e);
+    } finally {
+      running = false; showSync();
+      if (again && syncState === "ok") syncSoon(1000);
+    }
+  }
+  function showSync() {
+    const on = !!getToken(), b = $("#lc-sync");
+    b.textContent = !on ? t("lcSync") : t({ busy: "lcSyncing", ok: "lcSyncOn", bad: "lcSyncOff" }[syncState] || "lcSyncing");
+    b.classList.toggle("is-bad", on && syncState === "bad");
+    $("#lc-privacy").textContent = t(on ? "lcPrivacySync" : "lcPrivacy");
+    $("#lc-sync-off").hidden = on; $("#lc-sync-on").hidden = !on; $("#lc-connect").hidden = on;
+    const at = meta.at && new Intl.DateTimeFormat(lang() === "tr" ? "tr-TR" : "en-GB", { dateStyle: "medium", timeStyle: "short" }).format(meta.at);
+    $("#lc-sync-at").textContent = t("lcSyncedAt")(at || t("lcNever"));
+    if (on) $("#lc-sync-err").textContent = syncState === "bad" ? t("lcE_" + syncErr) : "";
+  }
+  $("#lc-sync").addEventListener("click", () => { $("#lc-sync-err").textContent = ""; showSync(); $("#lc-sync-dlg").showModal(); });
+  $("#lc-sync-form").addEventListener("submit", async ev => {
+    ev.preventDefault();
+    const i = $("#lc-token"), token = i.value.trim(), go = $("#lc-connect"); if (!token) return;
+    go.disabled = true; $("#lc-sync-err").textContent = "";
+    try {
+      await checkRepo(token);
+      localStorage.setItem(TOKEN, token); checked = token; i.value = "";
+      writeMeta({}); syncErr = null; await syncNow();
+    } catch (e) { $("#lc-sync-err").textContent = t("lcE_" + (e.code || "net")); }
+    go.disabled = false;
+  });
+  $("#lc-sync-now").addEventListener("click", syncNow);
+  $("#lc-disconnect").addEventListener("click", () => {
+    clearTimeout(timer); localStorage.removeItem(TOKEN); writeMeta({}); checked = null; syncState = ""; syncErr = null;
+    $("#lc-sync-err").textContent = ""; showSync();
+  });
+  document.addEventListener("visibilitychange", () => { if (getToken()) syncNow(); });
+  window.addEventListener("online", () => syncSoon(500));
+  setInterval(() => { if (!document.hidden) syncSoon(0); }, 60000);
 
   /* ----------------------------------------------------------- year --- */
   function go(y) {
@@ -555,11 +723,15 @@
   window.addEventListener("hashchange", () => { const y = hashYear(); if (y && y !== year) { year = y; render(); } });
 
   document.querySelectorAll("dialog [data-close]").forEach(b => b.addEventListener("click", () => b.closest("dialog").close()));
-  window.addEventListener("storage", ev => { if (ev.key === KEY && !drag) { state = load(); render(); } });
-  document.addEventListener("langchange", render);
+  window.addEventListener("storage", ev => {
+    if (ev.key === META) meta = readMeta();
+    if (ev.key === TOKEN || ev.key === META) showSync();
+    if (ev.key === KEY && !drag) { state = load(); render(); } });
+  document.addEventListener("langchange", () => { render(); showSync(); });
   let width = 0;
   new ResizeObserver(() => { if (grid.clientWidth !== width && !drag) { width = grid.clientWidth; render(); } }).observe(grid);
   render();
   if (document.fonts) document.fonts.ready.then(render);
   if (trouble) toast(t(trouble));
+  showSync(); syncSoon(0);
 })();

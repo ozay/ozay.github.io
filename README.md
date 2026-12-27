@@ -173,11 +173,19 @@ committing anything locally, or the next push will be rejected.
 `sitemap.xml`, and marked `noindex`. Reach it at
 <https://ozay.github.io/calendar.html>; add `#2028` to open a given year.
 
-The page is public but **the entries are not in it**. They are kept in the local
-storage of the browser they were made in, under `ozay-linear-calendar`, and are
-never sent anywhere. Clearing the site's data in that browser deletes them, so
-use **Export** now and then; **Import** reads the file back, on that device or
-another, and either merges it or replaces what is there.
+The page is public but **the entries are not in it**, and must never be committed
+here. They are kept in the local storage of the browser, under
+`ozay-linear-calendar`. **Export** and **Import** move them by hand.
+
+**Sync** is optional and set up per device. It keeps the entries in
+`calendar.json` in the **private** repository `ozay/calendar-data`, using a
+fine-grained token limited to that repository with *Contents: Read and write*
+(a separate token from the manuscript tracker's). The page refuses to send
+anything if that repository is public. It syncs on opening, after each change,
+and every minute while open. Changes from two devices are merged; if both
+changed the same entry, the device that syncs last wins, and the repository's
+history has the other version. **Disconnect** forgets the token but keeps the
+entries.
 
 Two layers come from the site: conferences with dates and
 deadlines from `assets/data/conferences.js` (editions with only a year are left

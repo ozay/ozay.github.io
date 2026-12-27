@@ -95,6 +95,7 @@
       </div>
       <div class="lc-actions">
         <button class="btn btn-primary btn-sm" type="button" id="lc-new" data-i18n="lcNew">New entry</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="lc-sync">Sync</button>
         <button class="btn btn-ghost btn-sm" type="button" id="lc-export" data-i18n="lcExport">Export</button>
         <button class="btn btn-ghost btn-sm" type="button" id="lc-import" data-i18n="lcImport">Import</button>
         <button class="btn btn-ghost btn-sm" type="button" id="lc-print" data-i18n="lcPrint">Print</button>
@@ -108,7 +109,7 @@
 
     <div class="lc-foot">
       <p data-i18n="lcHelp"></p>
-      <p data-i18n="lcPrivacy"></p>
+      <p id="lc-privacy"></p>
       <p id="lc-hol-note" data-i18n="lcHolNote" hidden></p>
     </div>
   </div>
@@ -176,6 +177,47 @@
       <button class="btn btn-ghost btn-sm" type="button" id="lc-imp-replace" data-i18n="lcReplace">Replace</button>
       <button class="btn btn-primary btn-sm" type="button" id="lc-imp-merge" data-i18n="lcMerge">Merge</button>
     </div>
+  </div>
+</dialog>
+
+<dialog class="ms-dialog" id="lc-sync-dlg">
+  <div class="ms-form">
+    <h3 data-i18n="lcSyncTitle">Sync between devices</h3>
+    <form class="ms-form" id="lc-sync-form" style="padding:0">
+      <div id="lc-sync-off">
+        <div class="ms-help" data-lang="en">
+          <p>Entries are kept in a private GitHub repository that only you can open. Do steps 1 and 2 once, and step 3 on each device.</p>
+          <ol class="lc-steps">
+            <li><a href="https://github.com/new?name=calendar-data&amp;visibility=private" target="_blank" rel="noopener">Create a repository</a> named <code>calendar-data</code>, set to <b>Private</b>.</li>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token</a>: under Repository access choose <b>Only select repositories</b> and <code>calendar-data</code>; under Permissions set <b>Contents</b> to <b>Read and write</b>.</li>
+            <li>Paste the token here. It is stored in this browser.</li>
+          </ol>
+        </div>
+        <div class="ms-help" data-lang="tr">
+          <p>Kayıtlar yalnızca sizin açabildiğiniz özel bir GitHub deposunda tutulur. 1. ve 2. adımı bir kez, 3. adımı her cihazda yapın.</p>
+          <ol class="lc-steps">
+            <li><code>calendar-data</code> adlı, <b>Private</b> bir <a href="https://github.com/new?name=calendar-data&amp;visibility=private" target="_blank" rel="noopener">depo oluşturun</a>.</li>
+            <li><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Anahtar oluşturun</a>: Repository access altında <b>Only select repositories</b> ve <code>calendar-data</code>, Permissions altında <b>Contents</b> için <b>Read and write</b> seçin.</li>
+            <li>Anahtarı buraya yapıştırın. Bu tarayıcıda saklanır.</li>
+          </ol>
+        </div>
+        <input type="text" name="username" value="calendar-sync" autocomplete="username" hidden>
+        <label class="ms-field"><span data-i18n="lcToken">Token</span>
+          <input type="password" id="lc-token" autocomplete="current-password" spellcheck="false"></label>
+      </div>
+      <div id="lc-sync-on" hidden>
+        <p class="ms-help" id="lc-sync-at"></p>
+        <div class="ms-form-btns" style="margin-top:.8rem;justify-content:flex-start">
+          <button class="btn btn-primary btn-sm" type="button" id="lc-sync-now" data-i18n="lcSyncNow">Sync now</button>
+          <button class="btn btn-ghost btn-sm" type="button" id="lc-disconnect" data-i18n="lcDisconnect">Disconnect this device</button>
+        </div>
+      </div>
+      <p class="ms-err" id="lc-sync-err" role="alert"></p>
+      <div class="ms-form-btns">
+        <button class="btn btn-ghost btn-sm" type="button" data-close data-i18n="lcClose">Close</button>
+        <button class="btn btn-primary btn-sm" type="submit" id="lc-connect" data-i18n="lcConnect">Connect</button>
+      </div>
+    </form>
   </div>
 </dialog>
 
