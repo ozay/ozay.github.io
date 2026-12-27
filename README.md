@@ -166,6 +166,26 @@ GitHub, so a save shows at once; the public copy catches up a minute or two late
 Because the page commits to `main` itself, run `git pull` in this folder before
 committing anything locally, or the next push will be rejected.
 
+### The linear calendar
+
+`calendar.html` shows a year with one row per month and one column per day. It is
+**unlisted** like the manuscript tracker: not in the nav, the footer or
+`sitemap.xml`, and marked `noindex`. Reach it at
+<https://ozay.github.io/calendar.html>; add `#2028` to open a given year.
+
+The page is public but **the entries are not in it**. They are kept in the local
+storage of the browser they were made in, under `ozay-linear-calendar`, and are
+never sent anywhere. Clearing the site's data in that browser deletes them, so
+use **Export** now and then; **Import** reads the file back, on that device or
+another, and either merges it or replaces what is there.
+
+Two layers come from the site: conferences with dates and
+deadlines from `assets/data/conferences.js` (editions with only a year are left
+out), and Turkish public holidays from `assets/data/holidays.js`. The religious
+holidays there run to 2035, from the Diyanet's lists; add later years to `first`.
+Editing or deleting one of these on the page changes it in that browser only;
+**Restore original** in its dialog, or the button under **Edit…**, brings it back.
+
 ### A new blog post
 
 1. Write `content/posts/<slug>.en.md`, and `content/posts/<slug>.tr.md` if you are
@@ -320,9 +340,11 @@ conferences.html
 wrapped-2026.html         full-screen year review, English only; no shared nav or styles
 funding.html              unlisted; see "Funding" below
 manuscripts.html          unlisted; see "The manuscript tracker"
+calendar.html             unlisted; see "The linear calendar"
 assets/
   css/base.css      design tokens, layout, shared components
   css/pages.css     hero, timeline, charts, cards, blog
+  css/calendar.css  the linear calendar, including its print layout
   js/site.js        theme, language, nav, reveals, counters
   js/i18n.js        UI string dictionary
   js/charts.js      SVG chart builders (no dependencies)
@@ -331,6 +353,7 @@ assets/
   js/conferences.js the Conferences page
   js/chess.js      the Chess page
   js/manuscripts.js the manuscript tracker (reads and saves data/manuscripts.json)
+  js/calendar.js    the linear calendar (entries stay in the browser)
   js/vendor/marked.min.js   Markdown parser, v12.0.2, vendored on purpose
   data/             the content files (chess.js is generated)
   img/logo.svg  favicon.svg
