@@ -177,6 +177,9 @@ The page is public but **the entries are not in it**, and must never be committe
 here. They are kept in the local storage of the browser, under
 `ozay-linear-calendar`. **Export** and **Import** move them by hand.
 
+**Full screen** hides everything but the calendar, and **Pop out** opens that same
+view in its own window. It can be bookmarked as `calendar.html?view=full`.
+
 **Sync** is optional and set up per device. It keeps the entries in
 `calendar.json` in the **private** repository `ozay/calendar-data`, using a
 fine-grained token limited to that repository with *Contents: Read and write*

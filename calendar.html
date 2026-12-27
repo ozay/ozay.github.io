@@ -95,6 +95,8 @@
       </div>
       <div class="lc-actions">
         <button class="btn btn-primary btn-sm" type="button" id="lc-new" data-i18n="lcNew">New entry</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="lc-full" data-i18n="lcFull">Full screen</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="lc-pop" data-i18n="lcPop">Pop out</button>
         <button class="btn btn-ghost btn-sm" type="button" id="lc-sync">Sync</button>
         <button class="btn btn-ghost btn-sm" type="button" id="lc-export" data-i18n="lcExport">Export</button>
         <button class="btn btn-ghost btn-sm" type="button" id="lc-import" data-i18n="lcImport">Import</button>
@@ -115,6 +117,14 @@
   </div>
 </section>
 </main>
+
+<!-- The only controls in the full-screen view; they fade when the mouse rests. -->
+<div class="lc-float" id="lc-float">
+  <button type="button" id="lc-f-prev" data-i18n-attr="aria-label:lcPrev" aria-label="Previous year">‹</button>
+  <span id="lc-f-year"></span>
+  <button type="button" id="lc-f-next" data-i18n-attr="aria-label:lcNext" aria-label="Next year">›</button>
+  <button type="button" id="lc-f-exit" data-i18n="lcExit">Exit</button>
+</div>
 
 <dialog class="ms-dialog" id="lc-dlg">
   <form method="dialog" class="ms-form" id="lc-form">

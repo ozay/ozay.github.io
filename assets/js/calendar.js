@@ -37,6 +37,7 @@
     lcImpTitle: "Import a calendar", lcReplace: "Replace", lcMerge: "Merge", lcUndo: "Undo",
     lcImpText: (f, h) => `The file holds ${f} ${f === 1 ? "entry" : "entries"}; this browser holds ${h}. Merge keeps both, and where the same entry is in both, the file wins. Replace drops what is here.`,
     lcImpBad: "That file is not a calendar exported from this page.",
+    lcFull: "Full screen", lcPop: "Pop out", lcExit: "Exit", lcPopBlocked: "The browser blocked the new window. Allow pop-ups for this site, or use Full screen.",
     lcSync: "Sync", lcSyncOn: "Synced", lcSyncing: "Syncing…", lcSyncOff: "Not synced",
     lcSyncTitle: "Sync between devices", lcToken: "Token", lcConnect: "Connect", lcSyncNow: "Sync now", lcDisconnect: "Disconnect this device",
     lcPrivacySync: "Entries are saved in this browser and in your private GitHub repository. Nothing is added to this website.",
@@ -73,6 +74,7 @@
     lcImpTitle: "Takvim içe aktar", lcReplace: "Değiştir", lcMerge: "Birleştir", lcUndo: "Geri al",
     lcImpText: (f, h) => `Dosyada ${f}, bu tarayıcıda ${h} kayıt var. Birleştir ikisini de tutar; aynı kayıt ikisinde de varsa dosyadaki geçerli olur. Değiştir buradakileri siler.`,
     lcImpBad: "Bu dosya bu sayfadan dışa aktarılmış bir takvim değil.",
+    lcFull: "Tam ekran", lcPop: "Ayrı pencere", lcExit: "Çık", lcPopBlocked: "Tarayıcı yeni pencereyi engelledi. Bu site için açılır pencerelere izin verin veya Tam ekranı kullanın.",
     lcSync: "Eşitle", lcSyncOn: "Eşitlendi", lcSyncing: "Eşitleniyor…", lcSyncOff: "Eşitlenmedi",
     lcSyncTitle: "Cihazlar arasında eşitle", lcToken: "Anahtar", lcConnect: "Bağlan", lcSyncNow: "Şimdi eşitle", lcDisconnect: "Bu cihazın bağlantısını kes",
     lcPrivacySync: "Kayıtlar bu tarayıcıda ve özel GitHub deponuzda saklanır. Bu siteye hiçbir şey eklenmez.",
@@ -225,7 +227,10 @@
     if (!focusDay || +focusDay.slice(0, 4) !== year) focusDay = +now.slice(0, 4) === year ? now : iso(year, 1, 1);
 
     const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
-    const colW = Math.max(8, (Math.max(grid.clientWidth, 1060) - 12.9 * rem) / 31);
+    /* In the clean view the Sometime column goes when it has nothing in it. */
+    grid.classList.toggle("is-nosome", !state.items.some(e => e.month && +e.month.slice(0, 4) === year && shown(e.cat)));
+    const some = document.documentElement.classList.contains("lc-full") && grid.classList.contains("is-nosome") ? 0 : 9.5;
+    const colW = Math.max(8, ((grid.clientWidth || 1060) - (3.4 + some) * rem) / 31);
     pen.font = `550 ${.72 * rem}px Inter, sans-serif`;
 
     const rows = document.createDocumentFragment();
@@ -300,7 +305,7 @@
       rows.append(row);
     }
     grid.replaceChildren(rows);
-    $("#lc-year").value = year;
+    $("#lc-year").value = year; $("#lc-f-year").textContent = year;
     const H = window.SITE_HOLIDAYS.moving.flatMap(h => h.first);
     $("#lc-hol-note").hidden = !shown("hol") || H.some(f => +f.slice(0, 4) === year);
     renderCats(colOf);
@@ -719,6 +724,44 @@
     focusDay = null; go(new Date().getFullYear());
     grid.querySelector(".is-today")?.scrollIntoView({ block: "center", inline: "center" });
   });
+
+  /* ---------------------------------------------------- full screen --- */
+  /* The clean view is a class on <html>. The button also asks the browser for
+     real full screen; where that is missing (iPhone) the class does the job.
+     Pop out opens calendar.html?view=full in a window of its own. */
+  const root = document.documentElement;
+  let popped = new URLSearchParams(location.search).get("view") === "full";
+  let idle;
+  function wake() {
+    root.classList.add("lc-awake"); clearTimeout(idle);
+    idle = setTimeout(() => root.classList.remove("lc-awake"), 2500);
+  }
+  function setFull(on) {
+    root.classList.toggle("lc-full", on); render();
+    if (on) { window.scrollTo(0, 0); wake(); }
+  }
+  $("#lc-full").addEventListener("click", () => {
+    setFull(true);
+    if (root.requestFullscreen) root.requestFullscreen().catch(() => { /* the class is enough */ });
+  });
+  $("#lc-pop").addEventListener("click", () => {
+    const w = Math.min(1400, screen.availWidth), h = Math.min(820, screen.availHeight);
+    const win = window.open("calendar.html?view=full#" + year, "ozay-linear-calendar", `popup,width=${w},height=${h}`);
+    if (win) win.focus(); else toast(t("lcPopBlocked"));
+  });
+  $("#lc-f-exit").addEventListener("click", () => {
+    if (document.fullscreenElement) document.exitFullscreen();
+    if (popped) { popped = false; window.close(); history.replaceState(null, "", "calendar.html#" + year); }
+    setFull(false);
+  });
+  $("#lc-f-prev").addEventListener("click", () => go(year - 1));
+  $("#lc-f-next").addEventListener("click", () => go(year + 1));
+  document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement && !popped) setFull(false); });
+  /* Esc leaves full screen by itself; this is for browsers that only have the class. */
+  document.addEventListener("keydown", ev => {
+    if (ev.key === "Escape" && !ev.defaultPrevented && !popped && root.classList.contains("lc-full") && !document.fullscreenElement && !document.querySelector("dialog[open]")) setFull(false);
+  });
+  ["pointermove", "pointerdown", "focusin"].forEach(n => document.addEventListener(n, () => { if (root.classList.contains("lc-full")) wake(); }));
   $("#lc-print").addEventListener("click", () => window.print());
   window.addEventListener("hashchange", () => { const y = hashYear(); if (y && y !== year) { year = y; render(); } });
 
@@ -728,6 +771,7 @@
     if (ev.key === TOKEN || ev.key === META) showSync();
     if (ev.key === KEY && !drag) { state = load(); render(); } });
   document.addEventListener("langchange", () => { render(); showSync(); });
+  if (popped) setFull(true);
   let width = 0;
   new ResizeObserver(() => { if (grid.clientWidth !== width && !drag) { width = grid.clientWidth; render(); } }).observe(grid);
   render();
