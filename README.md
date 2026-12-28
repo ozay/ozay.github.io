@@ -180,6 +180,10 @@ tricks each player took. Points, totals and every statistic are worked out from
 those counts. A deal whose counts do not add up is marked on the page, and so is
 any final total that differs from the paper sheet.
 
+The blank score sheet linked at the top of the page is
+`assets/files/king-skor-kagidi.pdf`. It is printed from an HTML file kept outside
+this repository, in `Assets/Website/King/`.
+
 For the guest room, keep one entry per quarter in `assets/data/guest-room.js`:
 names and nights, most recent stay first, no dates of stay. The page works out the
 winner and changes the room's name by date.
