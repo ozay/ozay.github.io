@@ -11,6 +11,7 @@
      date      YYYY-MM-DD
      players   four player keys, in the column order of the paper sheet
      deals     twenty rows, in order: [caller, contract, counts, trump suit]
+               The first four are always penalties, never koz.
                `counts` is what each player took (the number in brackets on the
                sheet), in the column order. Points are worked out from it.
                A fifth item { player: points } overrides one player's points,
