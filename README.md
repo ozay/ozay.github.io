@@ -166,6 +166,19 @@ GitHub, so a save shows at once; the public copy catches up a minute or two late
 Because the page commits to `main` itself, run `git pull` in this folder before
 committing anything locally, or the next push will be rejected.
 
+### Challenges and King
+
+`challenges.html` is the index of the Challenges category and `king.html` its first
+page, the scores of our King games. Both are **unlisted** like the manuscript
+tracker: not in the nav, the footer or `sitemap.xml`, and marked `noindex`, but
+public to anyone with the address.
+
+To add a game, put an entry at the top of `SITE_KING_GAMES` in
+`assets/data/king.js`: who called each deal, the contract, and how many cards or
+tricks each player took. Points, totals and every statistic are worked out from
+those counts. A deal whose counts do not add up is marked on the page, and so is
+any final total that differs from the paper sheet.
+
 ### The linear calendar
 
 `calendar.html` shows a year with one row per month and one column per day. It is
@@ -352,6 +365,7 @@ wrapped-2026.html         full-screen year review, English only; no shared nav o
 funding.html              unlisted; see "Funding" below
 manuscripts.html          unlisted; see "The manuscript tracker"
 calendar.html             unlisted; see "The linear calendar"
+challenges.html  king.html  unlisted; see "Challenges and King"
 assets/
   css/base.css      design tokens, layout, shared components
   css/pages.css     hero, timeline, charts, cards, blog
@@ -364,6 +378,7 @@ assets/
   js/conferences.js the Conferences page
   js/chess.js      the Chess page
   js/manuscripts.js the manuscript tracker (reads and saves data/manuscripts.json)
+  js/king.js        the King page (reads data/king.js)
   js/calendar.js    the linear calendar (entries stay in the browser)
   js/vendor/marked.min.js   Markdown parser, v12.0.2, vendored on purpose
   data/             the content files (chess.js is generated)
