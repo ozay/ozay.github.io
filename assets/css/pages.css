@@ -470,3 +470,9 @@
 .kg-list a { display: block; text-decoration: none; max-width: 420px; }
 .kg-list a:hover { border-color: var(--accent); }
 .kg-list p { color: var(--ink-2); font-size: .93rem; margin-top: .3rem; }
+
+/* Guest room */
+.gr-doors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+.gr-name { font-family: var(--font-display); font-size: clamp(1.8rem, 1.3rem + 2vw, 2.7rem); line-height: 1.15; margin-block: .5rem; }
+.gr-name.is-empty { color: var(--ink-3); }
+.gr-table td { vertical-align: top; }

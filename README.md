@@ -166,10 +166,11 @@ GitHub, so a save shows at once; the public copy catches up a minute or two late
 Because the page commits to `main` itself, run `git pull` in this folder before
 committing anything locally, or the next push will be rejected.
 
-### Challenges and King
+### Challenges and Traditions
 
-`challenges.html` is the index of the Challenges category and `king.html` its first
-page, the scores of our King games. Both are **unlisted** like the manuscript
+`challenges.html` is the index of the Challenges and Traditions category. Its pages
+are `king.html`, the scores of our King games, and `guest-room.html`, the guest the
+room is named after each quarter. All three are **unlisted** like the manuscript
 tracker: not in the nav, the footer or `sitemap.xml`, and marked `noindex`, but
 public to anyone with the address.
 
@@ -178,6 +179,10 @@ To add a game, put an entry at the top of `SITE_KING_GAMES` in
 tricks each player took. Points, totals and every statistic are worked out from
 those counts. A deal whose counts do not add up is marked on the page, and so is
 any final total that differs from the paper sheet.
+
+For the guest room, keep one entry per quarter in `assets/data/guest-room.js`:
+names and nights, most recent stay first, no dates of stay. The page works out the
+winner and changes the room's name by date.
 
 ### The linear calendar
 
@@ -365,7 +370,7 @@ wrapped-2026.html         full-screen year review, English only; no shared nav o
 funding.html              unlisted; see "Funding" below
 manuscripts.html          unlisted; see "The manuscript tracker"
 calendar.html             unlisted; see "The linear calendar"
-challenges.html  king.html  unlisted; see "Challenges and King"
+challenges.html  king.html  guest-room.html  unlisted; see "Challenges and Traditions"
 assets/
   css/base.css      design tokens, layout, shared components
   css/pages.css     hero, timeline, charts, cards, blog
@@ -379,6 +384,7 @@ assets/
   js/chess.js      the Chess page
   js/manuscripts.js the manuscript tracker (reads and saves data/manuscripts.json)
   js/king.js        the King page (reads data/king.js)
+  js/guest-room.js  the guest room page (reads data/guest-room.js)
   js/calendar.js    the linear calendar (entries stay in the browser)
   js/vendor/marked.min.js   Markdown parser, v12.0.2, vendored on purpose
   data/             the content files (chess.js is generated)
