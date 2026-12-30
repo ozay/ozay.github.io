@@ -203,9 +203,10 @@
   }
 
   function inBookCitation(c) {
-    const eds = edList(c.editors, "&");
-    return `${c.authors.join(", ")} (${c.year}). ${c.title}. In ${eds} (Eds.), ${c.book}`
-      + (c.pages ? ` (pp. ${c.pages})` : "") + `. ${c.publisher}.`;
+    const list = c.editors || [];          // congress proceedings often name none
+    const eds = list.length ? `${edList(list, "&")} (${list.length > 1 ? "Eds." : "Ed."}), ` : "";
+    return `${c.authors.join(", ")} (${c.year}). ${c.title}. In ${eds}${c.book}`
+      + (c.pages ? ` (pp. ${c.pages})` : "") + (c.publisher ? `. ${c.publisher}.` : ".");
   }
 
   function inBookCard(c) {
@@ -214,9 +215,12 @@
     const authors = c.authors.map(a =>
       ME.test(a) ? `<span class="me">${Site.esc(a)}</span>` : Site.esc(a)
     ).join(", ");
-    const eds = Site.esc(edList(c.editors, tr ? "ve" : "&"));
+    const list = c.editors || [];
+    const eds = list.length
+      ? `${Site.esc(edList(list, tr ? "ve" : "&"))} (${tr || list.length === 1 ? "Ed." : "Eds."}), `
+      : "";
     const book = `<em>${Site.esc(c.book)}</em>`;
-    const venue = tr ? `${eds} (Ed.), ${book} içinde` : `In ${eds} (Eds.), ${book}`;
+    const venue = tr ? `${eds}${book} içinde` : `In ${eds}${book}`;
     const bits = [
       c.series ? Site.esc(c.series) : "",
       Site.esc(c.publisher),
@@ -228,7 +232,7 @@
         <div>
           <h3>${Site.esc(c.title)}</h3>
           <p class="pub-authors">${authors}</p>
-          <p class="pub-venue">${venue} · ${bits.join(" · ")}</p>
+          <p class="pub-venue">${[venue, ...bits].join(" · ")}</p>
           ${c.event ? `<p class="pub-venue">${Site.esc(Site.pick(c.event))}</p>` : ""}
           <div class="pub-foot">
             <span class="chip"><i class="chip-dot" style="color:var(--series-${n})"></i>${Site.esc(Site.pick(TOPICS[c.topic]))}</span>

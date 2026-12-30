@@ -213,5 +213,49 @@ window.SITE_CONFERENCE_PAPERS = [
       href: "https://link.springer.com/content/pdf/10.1007/978-3-032-36095-3_20.pdf",
       labelEn: "PDF", labelTr: "PDF"
     }
+  },
+  {
+    year: 2009,
+    title: "İstanbul için İtfaiye Yer Seçimi",
+    authors: ["Füsun Ülengin", "Şule Önsel", "Özay Özaydın", "Emel Aktaş"],
+    book: "Yöneylem Araştırması ve Endüstri Mühendisliği 29. Ulusal Kongresi Bildirileri (CD-ROM)",
+    publisher: "ISBN 978-975-6090-45-9",
+    event: {
+      en: "YA/EM 2009 · Bilkent University, Ankara, June 2009",
+      tr: "YA/EM 2009 · Bilkent Üniversitesi, Ankara, Haziran 2009"
+    },
+    topic: "decision",
+    tags: ["fire stations", "location", "set covering", "İstanbul"],
+    link: { href: "assets/files/papers/2009-yaem-itfaiye-yer-secimi.pdf", labelEn: "PDF", labelTr: "PDF" }
+  },
+  {
+    year: 2009,
+    title: "Analysis of Potential Gain from Using Hybrid Vehicles in Public Transportation",
+    authors: ["İrem Düzdar", "Özay Özaydın"],
+    editors: ["Ö. Özaydın"],
+    book: "Prospects for Research in Transport and Logistics on a Regional – Global Perspective",
+    publisher: "Doğuş University Publications",
+    pages: "133–140",
+    event: {
+      en: "RTRAL 2009 · Doğuş University, İstanbul, 12–14 February 2009",
+      tr: "RTRAL 2009 · Doğuş Üniversitesi, İstanbul, 12–14 Şubat 2009"
+    },
+    topic: "transport",
+    tags: ["hybrid vehicles", "public transport", "AHP", "emissions"],
+    link: { href: "assets/files/papers/2009-rtral-hybrid-vehicles.pdf", labelEn: "PDF", labelTr: "PDF" }
+  },
+  {
+    year: 2008,
+    title: "Grafik Renklendirme Yöntemi ile Köprü Ataması",
+    authors: ["Burcu Kuleli Pak", "Kıvanç Onan", "Özay Özaydın"],
+    book: "Yöneylem Araştırması ve Endüstri Mühendisliği 28. Ulusal Kongresi Bildirileri (CD-ROM)",
+    publisher: "",
+    event: {
+      en: "YA/EM 2008 · Galatasaray University, İstanbul, 2008",
+      tr: "YA/EM 2008 · Galatasaray Üniversitesi, İstanbul, 2008"
+    },
+    topic: "decision",
+    tags: ["graph colouring", "gate assignment", "airports"],
+    link: { href: "assets/files/papers/2008-yaem-kopru-atamasi.pdf", labelEn: "PDF", labelTr: "PDF" }
   }
 ];
