@@ -215,6 +215,20 @@ window.SITE_CONFERENCE_PAPERS = [
     }
   },
   {
+    year: 2019,
+    title: "Analitik Hiyerarşi Sürecine Dayalı TOPSIS ve VIKOR Yöntemleri ile Bir Spor Ürünleri Perakendecisi için Mağaza Yeri Seçimi",
+    authors: ["Yeliz Çotoy", "Özay Özaydın"],
+    book: "YA/EM 2019 Bildiri Özetleri",
+    pages: "28",
+    event: {
+      en: "YA/EM 2019 · Başkent University, Ankara, 12–14 June 2019",
+      tr: "YA/EM 2019 · Başkent Üniversitesi, Ankara, 12–14 Haziran 2019"
+    },
+    topic: "decision",
+    tags: ["store location", "AHP", "TOPSIS", "VIKOR", "retail"],
+    link: { href: "assets/files/papers/2019-yaem-magaza-yeri-secimi.pdf", labelEn: "PDF", labelTr: "PDF" }
+  },
+  {
     year: 2009,
     title: "İstanbul için İtfaiye Yer Seçimi",
     authors: ["Füsun Ülengin", "Şule Önsel", "Özay Özaydın", "Emel Aktaş"],
