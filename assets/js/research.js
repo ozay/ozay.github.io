@@ -223,7 +223,7 @@
     const venue = tr ? `${eds}${book} içinde` : `In ${eds}${book}`;
     const bits = [
       c.series ? Site.esc(c.series) : "",
-      Site.esc(c.publisher),
+      c.publisher ? Site.esc(c.publisher) : "",
       Site.esc(Site.bib(c))
     ].filter(Boolean);
     return `
