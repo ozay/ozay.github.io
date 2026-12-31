@@ -92,6 +92,9 @@ function page(p, l) {
     `<div class="post-meta" id="post-meta"><time datetime="${p.date}">${date}</time><span>${p.minutes} ${esc(I18N[l].minRead)}</span>${(p.tags || []).map(t => `<span class="chip">${esc(t)}</span>`).join("")}</div>`);
   h = swap(h, '<div id="post-talk"></div>', `<div id="post-talk">${talk(p, l, title)}</div>`);
   h = swap(h, '<div class="post-body" id="post-body"></div>', `<div class="post-body" id="post-body">\n${body}</div>`);
+  // a changed script gets a new address, so no browser runs an old copy on a new page
+  for (const js of ["assets/js/i18n.js", "assets/js/site.js", "assets/js/post-page.js"])
+    h = swap(h, `src="${js}"`, `src="${js}?v=${require("crypto").createHash("sha1").update(read(js)).digest("hex").slice(0, 8)}"`);
   return up(h);
 }
 
