@@ -23,6 +23,7 @@
       <a class="card card-link post-card" href="post.html?p=${encodeURIComponent(p.slug)}">
         <time datetime="${p.date}">${fmtDate(p.date)} · ${p.minutes} ${Site.t("minRead")}</time>
         <h3>${Site.esc(Site.pick(p, "title"))}</h3>
+        ${p.ted ? `<span class="post-card-talk">▶ ${Site.esc(p.ted.speaker)} · ${Site.esc(p.ted.event)}</span>` : ""}
         <p>${Site.esc(Site.pick(p, "excerpt"))}</p>
         <div class="course-tags">${(p.tags || []).map(t => `<span class="chip">${Site.esc(t)}</span>`).join("")}</div>
         <span class="read-more">${Site.t("readMore")}
@@ -34,7 +35,9 @@
   function render() {
     const host = document.getElementById("post-list");
     if (!host) return;
-    const list = activeTag === "all" ? POSTS : POSTS.filter(p => (p.tags || []).includes(activeTag));
+    // a page can ask for one kind of post: <div id="post-list" data-only="ted">
+    const pool = host.dataset.only ? POSTS.filter(p => p[host.dataset.only]) : POSTS;
+    const list = activeTag === "all" ? pool : pool.filter(p => (p.tags || []).includes(activeTag));
     host.innerHTML = list.length
       ? list.map(card).join("")
       : `<p class="muted">${Site.t("noPosts")}</p>`;

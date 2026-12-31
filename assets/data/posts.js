@@ -5,11 +5,38 @@
    Nothing else. `minutes` is the reading estimate shown on the card; `hasTr`
    tells the reader whether a Turkish version exists.
 
+   A post about a TED talk also carries `ted`, which puts the video above the text
+   and lists the post on the TED page:
+     talk     the last part of the talk's address on ted.com
+     speaker, event, length ("10:59")
+     role     "translated" | "reviewed" | "transcribed"
+     live     true once the Turkish subtitles are published on ted.com. The video
+              then opens with them on; until then the page says they are on the way.
+
    A post dated in the future is written but not yet listed: blog.js hides it
    until its date arrives, so a series can be queued here in one go. Direct
    links (post.html?p=<slug>) still work, so nothing is secret — just unlisted.
 --------------------------------------------------------------------------- */
 window.SITE_POSTS = [
+  {
+    slug: "ted-broken-supply-chains",
+    date: "2026-12-31",
+    minutes: 2,
+    hasTr: true,
+    tags: ["ted", "research"],
+    titleEn: "How to fix broken supply chains",
+    titleTr: "Bozulan tedarik zincirleri nasıl onarılır?",
+    excerptEn: "Dustin Burke on why good advice about resilience never survives the calm between two crises, and three ideas that might.",
+    excerptTr: "Dustin Burke, dayanıklılık üzerine iyi tavsiyelerin iki kriz arasındaki sakin dönemi neden atlatamadığını ve atlatabilecek üç fikri anlatıyor.",
+    ted: {
+      talk: "dustin_burke_how_to_fix_broken_supply_chains",
+      speaker: "Dustin Burke",
+      event: "TED@BCG",
+      length: "10:59",
+      role: "translated",
+      live: false
+    }
+  },
   {
     slug: "people-who-didnt-come-for-it",
     date: "2026-12-26",

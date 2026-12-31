@@ -200,6 +200,25 @@
 .post-body th, .post-body td { border: 1px solid var(--line); padding: .5rem .7rem; text-align: left; }
 .post-body th { background: var(--bg-3); font-weight: 600; }
 
+/* a TED talk above its post: a poster until pressed, then the player */
+.ted-talk { margin: 2rem 0 0; max-width: 860px; }
+.ted-play, .ted-talk iframe { display: flex; width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--r); }
+.ted-play {
+  flex-direction: column; align-items: flex-start; justify-content: flex-end; gap: .4rem;
+  padding: clamp(1rem, 4vw, 2.2rem); text-align: left; cursor: pointer;
+  background: #15161a; color: #f4f2ee; font-family: var(--font-body);
+}
+.ted-play:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.ted-play-icon { display: grid; place-items: center; width: 3.6rem; height: 3.6rem; margin-bottom: auto; border-radius: 50%; background: var(--accent); color: #fff; transition: transform .2s var(--ease); }
+.ted-play:hover .ted-play-icon { transform: scale(1.06); }
+.ted-play-icon svg { width: 1.7rem; height: 1.7rem; }
+.ted-play-title { font-family: var(--font-display); font-size: clamp(1.25rem, .9rem + 2vw, 2.1rem); line-height: 1.15; }
+.ted-play-meta { font-size: .92rem; color: #cfccc5; }
+.ted-play-note { font-size: .78rem; color: #a5a29b; }
+.ted-talk figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.2rem; margin-top: .7rem; font-size: .86rem; color: var(--ink-2); }
+.ted-talk figcaption a { color: var(--accent-ink); }
+.post-card-talk { font-size: .82rem; color: var(--ink-3); }
+
 .post-nav { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 1.6rem; margin-top: 2rem; }
 
 /* -------------------------------------------------------------- contact -- */

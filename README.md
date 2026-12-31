@@ -228,6 +228,11 @@ Editing or deleting one of these on the page changes it in that browser only;
    `slug`. Set `hasTr: false` if there is no Turkish version — readers on the
    Turkish setting then see the English text with a short note.
 
+A post about a TED talk also takes a `ted` block (the fields are explained at the
+top of `posts.js`). The video then sits above the text, and the post is listed on
+the TED page as well as under Writing. Set `live: true` once the Turkish subtitles
+are published on ted.com. The player loads only when a reader presses play.
+
 The two posts currently published are starters written to get the blog going.
 Edit or delete them as you like; delete both the `.md` files and the entry in
 `posts.js`.
