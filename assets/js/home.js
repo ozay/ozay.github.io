@@ -45,7 +45,7 @@
 
     const posts = document.getElementById("recent-posts");
     if (posts) {
-      const list = window.SITE_POSTS || [];
+      const list = window.SITE_POSTS_OUT || [];
       posts.innerHTML = list.length
         ? list.slice(0, 3).map(postCard).join("")
         : `<p class="muted">${Site.t("noPosts")}</p>`;

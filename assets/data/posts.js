@@ -13,11 +13,35 @@
      live     true once the Turkish subtitles are published on ted.com. The video
               then opens with them on; until then the page says they are on the way.
 
-   A post dated in the future is written but not yet listed: blog.js hides it
+   A post dated in the future is written but not yet listed: the site hides it
    until its date arrives, so a series can be queued here in one go. Direct
    links (post.html?p=<slug>) still work, so nothing is secret — just unlisted.
+
+   At most one post a day. For the date of a new post, run
+     python3 tools/next-post-date.py
+   It gives today if today is free, and otherwise a week after the last post in
+   the queue.
 --------------------------------------------------------------------------- */
 window.SITE_POSTS = [
+  {
+    slug: "ted-artist-driven-innovation",
+    date: "2027-01-07",
+    minutes: 2,
+    hasTr: true,
+    tags: ["ted", "design"],
+    titleEn: "The artist-driven innovation behind the films we love",
+    titleTr: "Sevdiğimiz filmlerin ardında: Sanatçı öncülüğünde inovasyon",
+    excerptEn: "Rob Bredow of Industrial Light & Magic on the animator who felt extinct in 1993 and wasn't, and what that says about artists and AI.",
+    excerptTr: "Industrial Light & Magic'ten Rob Bredow, 1993'te soyunun tükendiğini sanan ama tükenmeyen animatörü ve bunun sanatçılarla yapay zekâ hakkında ne söylediğini anlatıyor.",
+    ted: {
+      talk: "rob_bredow_the_artist_driven_innovation_behind_the_films_we_love",
+      speaker: "Rob Bredow",
+      event: "TED2025",
+      length: "15:31",
+      role: "translated",
+      live: false
+    }
+  },
   {
     slug: "ted-broken-supply-chains",
     date: "2026-12-31",
@@ -170,3 +194,12 @@ window.SITE_POSTS = [
     excerptTr: "2006'da 3B baskı üzerine bir yazı okudum ve günün geri kalanını bu konuyu araştırarak geçirdim. Yıllar sonra bu, desteklenen bir projeye ve bir üniversite laboratuvarındaki iki yazıcıya dönüştü."
   }
 ];
+
+/* Newest first whatever the order above, and the posts whose date has arrived.
+   Every list on the site uses SITE_POSTS_OUT. */
+window.SITE_POSTS.sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+window.SITE_POSTS_OUT = (function () {
+  const d = new Date(), p = n => String(n).padStart(2, "0");
+  const today = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return window.SITE_POSTS.filter(x => !x.date || x.date <= today);
+})();

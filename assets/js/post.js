@@ -101,8 +101,9 @@
     }
 
     // previous / next within the index order
-    const i = POSTS.indexOf(meta);
-    const older = POSTS[i + 1], newer = POSTS[i - 1];
+    const out = window.SITE_POSTS_OUT || [];           // never link to a post still in the queue
+    const i = out.indexOf(meta);
+    const older = i < 0 ? null : out[i + 1], newer = i < 0 ? null : out[i - 1];
     document.getElementById("post-nav").innerHTML =
       (newer ? `<a class="btn btn-ghost btn-sm" href="post.html?p=${encodeURIComponent(newer.slug)}">← ${Site.esc(Site.pick(newer, "title"))}</a>` : "<span></span>") +
       (older ? `<a class="btn btn-ghost btn-sm" href="post.html?p=${encodeURIComponent(older.slug)}">${Site.esc(Site.pick(older, "title"))} →</a>` : "<span></span>");
