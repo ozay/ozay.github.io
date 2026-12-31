@@ -29,7 +29,7 @@
     const date = d.toLocaleDateString(Site.lang() === "tr" ? "tr-TR" : "en-GB",
       { year: "numeric", month: "long", day: "numeric" });
     return `
-      <a class="card card-link post-card" href="post.html?p=${encodeURIComponent(p.slug)}">
+      <a class="card card-link post-card" href="${Site.postUrl(p)}">
         <time datetime="${p.date}">${date} · ${p.minutes} ${Site.t("minRead")}</time>
         <h3>${Site.esc(title)}</h3>
         <p>${Site.esc(excerpt)}</p>

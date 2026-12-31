@@ -15,7 +15,7 @@
 
   function card(p) {
     return `
-      <a class="card card-link post-card" href="post.html?p=${encodeURIComponent(p.slug)}">
+      <a class="card card-link post-card" href="${Site.postUrl(p)}">
         <time datetime="${p.date}">${fmtDate(p.date)} · ${p.minutes} ${Site.t("minRead")}</time>
         <h3>${Site.esc(Site.pick(p, "title"))}</h3>
         ${p.ted ? `<span class="post-card-talk">▶ ${Site.esc(p.ted.speaker)} · ${Site.esc(p.ted.event)}</span>` : ""}

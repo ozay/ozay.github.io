@@ -76,17 +76,132 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://ozay.github.io/post.html?p=the-bird-was-fifteen-dollars</loc>
+    <loc>https://ozay.github.io/posts/ted-broken-supply-chains.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/ted-broken-supply-chains.tr.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/people-who-didnt-come-for-it.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/people-who-didnt-come-for-it.tr.html</loc>
+    <lastmod>2026-12-26</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/two-kinds-of-disappearing.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/two-kinds-of-disappearing.tr.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/inking-is-a-handoff.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/inking-is-a-handoff.tr.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/a-room-in-munich.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/a-room-in-munich.tr.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-least-glamorous-link.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-least-glamorous-link.tr.html</loc>
+    <lastmod>2026-11-28</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-wrong-software.html</loc>
+    <lastmod>2026-11-21</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-wrong-software.tr.html</loc>
+    <lastmod>2026-11-21</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-studio-that-became-a-person.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-studio-that-became-a-person.tr.html</loc>
+    <lastmod>2026-11-14</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/draw-badly-draw-often.html</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/draw-badly-draw-often.tr.html</loc>
+    <lastmod>2026-11-07</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/leaving-things-out.html</loc>
+    <lastmod>2026-10-31</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/leaving-things-out.tr.html</loc>
+    <lastmod>2026-10-31</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/the-bird-was-fifteen-dollars.html</loc>
     <lastmod>2026-10-24</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ozay.github.io/post.html?p=a-site-of-my-own</loc>
+    <loc>https://ozay.github.io/posts/the-bird-was-fifteen-dollars.tr.html</loc>
+    <lastmod>2026-10-24</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/a-site-of-my-own.html</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://ozay.github.io/post.html?p=popular-mechanics</loc>
+    <loc>https://ozay.github.io/posts/a-site-of-my-own.tr.html</loc>
+    <lastmod>2026-10-21</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/popular-mechanics.html</loc>
+    <lastmod>2026-10-21</lastmod>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://ozay.github.io/posts/popular-mechanics.tr.html</loc>
     <lastmod>2026-10-21</lastmod>
     <priority>0.5</priority>
   </url>

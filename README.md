@@ -228,6 +228,20 @@ Editing or deleting one of these on the page changes it in that browser only;
    `slug`. Set `hasTr: false` if there is no Turkish version — readers on the
    Turkish setting then see the English text with a short note.
 
+3. Run these two, and commit what they make:
+
+   ```bash
+   python3 tools/share-images.py   # the picture shown beside a shared link
+   node tools/build-posts.js       # posts/<slug>.html and posts/<slug>.tr.html
+   ```
+
+Each post has its own finished page per language, so links show the right title and
+picture on LinkedIn and in search. Never edit the pages in `posts/` by hand: change
+the Markdown, `posts.js` or `post.html` (their frame, so rerun `build-posts.js` after
+changing the menu or footer there) and build again. Old `post.html?p=<slug>` links
+forward to the new pages. If you change a title, pass the slug to `share-images.py`
+to redraw its picture.
+
 A post about a TED talk also takes a `ted` block (the fields are explained at the
 top of `posts.js`). The video then sits above the text, and the post is listed on
 the TED page as well as under Writing. Set `live: true` once the Turkish subtitles

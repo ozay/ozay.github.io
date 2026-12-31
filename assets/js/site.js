@@ -57,6 +57,7 @@
     return base || document.title;
   }
   function initLang() {
+    if (root.dataset.pageLang) { applyLang(root.dataset.pageLang); return; }   // a page written in one language
     const fromUrl = new URLSearchParams(location.search).get("lang");
     let stored = null;
     try { stored = localStorage.getItem(LANG_KEY); } catch (e) { /* ignore */ }
@@ -66,8 +67,13 @@
     applyLang(l);
   }
   function setLang(l) {
-    applyLang(l);
     try { localStorage.setItem(LANG_KEY, l); } catch (e) { /* ignore */ }
+    if (root.dataset.pageLang) {
+      const twin = document.querySelector(`link[rel="alternate"][hreflang="${l}"]`);
+      if (twin && l !== root.dataset.pageLang) location.href = twin.getAttribute("href").split("/").pop();
+      return;
+    }
+    applyLang(l);
   }
 
   /* ------------------------------------------------------------ nav --- */
@@ -276,6 +282,10 @@
       if (p.pages)  bits.push((tr ? "Sayfa " : "Pages ") + p.pages);
       if (p.artno)  bits.push(p.artno);
       return bits.join(", ");
+    },
+    /** Address of a post in the reader's language, from the top of the site. */
+    postUrl(p, lang) {
+      return `posts/${encodeURIComponent(p.slug)}${(lang || this.lang()) === "tr" && p.hasTr ? ".tr" : ""}.html`;
     },
     esc(s) {
       return String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

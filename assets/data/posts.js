@@ -2,6 +2,7 @@
    Blog index. To publish a post:
      1. write  content/posts/<slug>.en.md        (and <slug>.tr.md if translated)
      2. add an entry at the TOP of this array
+     3. run  python3 tools/share-images.py  and  node tools/build-posts.js
    Nothing else. `minutes` is the reading estimate shown on the card; `hasTr`
    tells the reader whether a Turkish version exists.
 
