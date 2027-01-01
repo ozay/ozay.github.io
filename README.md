@@ -247,9 +247,8 @@ top of `posts.js`). The video then sits above the text, and the post is listed o
 the TED page as well as under Writing. Set `live: true` once the Turkish subtitles
 are published on ted.com. The player loads only when a reader presses play.
 
-At most one post goes out a day. Run `python3 tools/next-post-date.py` for the date
-of a new post: today if today is free, otherwise a week after the last post in the
-queue. A post dated ahead stays off every list until its day, then appears by
+One talk goes out a week, on Thursdays. Run `python3 tools/next-post-date.py` for the
+date of a new post: the next Thursday that has no post yet. A post dated ahead stays off every list until its day, then appears by
 itself; nothing needs pushing again.
 
 The two posts currently published are starters written to get the blog going.

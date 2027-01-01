@@ -18,10 +18,9 @@
    until its date arrives, so a series can be queued here in one go. Direct
    links (post.html?p=<slug>) still work, so nothing is secret — just unlisted.
 
-   At most one post a day. For the date of a new post, run
+   One talk a week, on Thursdays. For the date of a new post, run
      python3 tools/next-post-date.py
-   It gives today if today is free, and otherwise a week after the last post in
-   the queue.
+   It gives the next Thursday that has no post yet.
 --------------------------------------------------------------------------- */
 window.SITE_POSTS = [
   {
