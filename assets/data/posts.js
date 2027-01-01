@@ -24,6 +24,25 @@
 --------------------------------------------------------------------------- */
 window.SITE_POSTS = [
   {
+    slug: "ted-animate-matter",
+    date: "2027-01-14",
+    minutes: 2,
+    hasTr: true,
+    tags: ["ted", "research"],
+    titleEn: "The brilliance of bridges and roads that repair themselves",
+    titleTr: "Kendini onaran köprüler ve yollar: Dâhiyane bir fikir",
+    excerptEn: "Mark Miodownik on materials that notice damage and repair it, and why making things well is only half the job.",
+    excerptTr: "Mark Miodownik, hasarı fark edip onaran malzemeleri ve iyi üretmenin neden işin yalnızca yarısı olduğunu anlatıyor.",
+    ted: {
+      talk: "mark_miodownik_the_brilliance_of_bridges_and_roads_that_repair_themselves",
+      speaker: "Mark Miodownik",
+      event: "TED2025",
+      length: "9:49",
+      role: "translated",
+      live: false
+    }
+  },
+  {
     slug: "ted-artist-driven-innovation",
     date: "2027-01-07",
     minutes: 2,
